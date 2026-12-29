@@ -1,0 +1,48 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brace · Cucina sul fuoco</title><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--k:#0a0807;--f:#ff5a1f;--c:#f2e8dc;--navbg:#0a0807d9;--navink:#f2e8dc}
+body{background:var(--k);color:var(--c);font-family:Figtree}
+.logo{font:800 1.4rem Outfit;letter-spacing:.5em}
+.btn.f{background:var(--f);border-color:var(--f);color:#fff}
+.hero{height:100svh;min-height:38rem;overflow:hidden;display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.3) contrast(1.1);animation:ken 18s ease-out both}
+@keyframes ken{from{scale:1.25}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a080799,#0000 35%,#0a0807 96%)}
+.hero .in_{position:relative;z-index:2;width:100%;padding:0 clamp(1rem,4vw,3.5rem) 2rem}
+h1{font:900 clamp(5.5rem,27vw,28rem)/.76 Outfit;letter-spacing:-.07em;text-align:center;background:url(assets/i/secondi.webp) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.7) saturate(1.6) drop-shadow(0 0 40px #ff5a1f66)}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid #f2e8dc40;padding-top:1.4rem;margin-top:2rem}
+.mani .words{font:300 clamp(2.2rem,5.4vw,5.4rem)/1.1 Outfit;letter-spacing:-.035em;max-width:20ch}
+.mani .words span:nth-child(-n+3){color:var(--f)}
+.side{height:380vh}.side .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;gap:3vw;padding-inline:6vw;translate:calc(var(--p) * (100vw - 100%)) 0;width:max-content}
+.track .intro{width:26rem;max-width:80vw;align-self:center}
+.track h2,h2{font:800 clamp(3rem,6.5vw,6.5rem)/.9 Outfit;letter-spacing:-.05em;text-transform:uppercase}
+.plate{width:min(32rem,78vw)}.plate .ph{height:68svh;border-radius:1rem}.plate:nth-child(odd){margin-top:5svh}
+.plate .ph img{transition:scale 1s}.plate:hover img{scale:1.08}
+.plate div{display:flex;justify-content:space-between;gap:1rem;padding-top:1rem;font:600 1.5rem Outfit}.plate span{color:var(--f)}.plate p{opacity:.65}
+.fire{display:grid;grid-template-columns:1fr 1fr;min-height:100svh}
+.fire .ph{min-height:30rem}.fire .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.5rem,6vw,7rem);background:var(--f);color:#180600}
+.fire dl{margin-top:3rem}.fire dl div{display:flex;justify-content:space-between;border-top:2px solid #180600;padding:1rem 0;gap:1rem}.fire dt{font:800 2rem Outfit}
+.deg{text-align:center;overflow:hidden}
+.deg .box{position:relative;max-width:44rem;margin:4rem auto 0;border:1px solid #f2e8dc30;border-radius:1.6rem;padding:clamp(1.5rem,5vw,4rem);background:#14100ecc}
+.deg li{list-style:none;font:300 clamp(1.4rem,3vw,2.1rem)/1.3 Outfit;padding:1rem 0;border-bottom:1px solid #f2e8dc1f}
+.price{font:900 6rem/1 Outfit;color:var(--f);margin:2rem 0}
+footer{padding:7rem clamp(1rem,4vw,3.5rem) 2rem;overflow:hidden;position:relative}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;border-top:1px solid #f2e8dc30;margin-top:4rem;padding-top:2rem}.cols b{display:block;color:var(--f);margin-bottom:.4rem}
+.big{font:900 clamp(4.5rem,24vw,25rem)/.75 Outfit;letter-spacing:-.07em;color:#1c1512;text-align:center;margin-top:3rem}
+@media(max-width:860px){.fire,.cols{grid-template-columns:1fr}.plate .ph{height:52svh}}
+</style>
+<nav class="nav"><a class="logo" href="#">BRACE</a><ul><li><a href="#piatti">Piatti</a></li><li><a href="#fuoco">Il fuoco</a></li><li><a href="#percorso">Degustazione</a></li></ul><a class="btn f" href="#" data-book="un tavolo">Prenota</a></nav>
+<header class="hero"><img src="assets/i/sala-trattoria.webp" alt="La sala"><canvas class="fx" id="em" style="z-index:3"></canvas><div class="in_"><h1 class="rv">BRACE</h1><div class="row"><p>Cucina sul fuoco vivo · Bologna</p><p>Stasera dalle 19:30</p><a class="btn f" href="#" data-book="un tavolo stasera">Tieni un tavolo</a></div></div></header>
+<section class="pad mani"><p class="words">Niente gas. Legna di quercia, ferro e pazienza. Quello che senti nel piatto è fumo vero, e il tempo che ci è voluto.</p></section>
+<section class="side" data-pin id="piatti"><div class="stick"><div class="track">
+<div class="intro"><h2>Dal<br>fuoco.</h2><p style="margin-top:1.5rem">Scorri: la carta cambia ogni sei settimane.</p></div>
+<article class="plate"><figure class="ph"><img src="assets/i/secondi.webp" alt="Guancia"></figure><div>Guancia alla brace<span>22 €</span></div><p>Otto ore accanto al fuoco, fondo al vino.</p></article>
+<article class="plate"><figure class="ph"><img src="assets/i/locale-tagliatelle.webp" alt="Tagliolini"></figure><div>Tagliolini affumicati<span>16 €</span></div><p>Burro di malga, pepe lungo.</p></article>
+<article class="plate"><figure class="ph"><img src="assets/i/antipasti.webp" alt="Tagliere"></figure><div>Il tagliere lungo<span>18 €</span></div><p>Salumi stagionati in casa.</p></article>
+<article class="plate"><figure class="ph"><img src="assets/i/dolci.webp" alt="Dolce"></figure><div>Cacao e cenere<span>9 €</span></div><p>Tiramisù al caffè tostato sul ferro.</p></article>
+</div></div></section>
+<section class="fire" id="fuoco"><figure class="ph cv"><img src="assets/i/cucina.webp" alt="Mani in cucina"></figure><div class="txt"><h2 class="rv">Si accende<br>alle cinque.</h2><dl class="rv"><div><dt>17:00</dt><dd>La quercia prende fuoco</dd></div><div><dt>18:30</dt><dd>La brace è pronta</dd></div><div><dt>19:30</dt><dd>Si apre la porta</dd></div><div><dt>23:00</dt><dd>Sul fuoco restano le mele</dd></div></dl></div></section>
+<section class="pad deg" id="percorso"><canvas class="fx" id="heat" style="opacity:.55"></canvas><h2 class="rv" style="position:relative">Lasciati<br>portare.</h2><div class="box rv"><ul><li>Pane di brace e burro affumicato</li><li>Cipolla sotto la cenere</li><li>Tagliolini al fumo</li><li>Guancia, sedano rapa</li><li>Cacao e cenere</li></ul><div class="price">55 €</div><a class="btn f" href="#" data-book="il percorso degustazione">Prenota il percorso</a></div></section>
+<footer><h2 class="rv">Il tavolo<br>è caldo.</h2><p style="margin-top:2.5rem"><a class="btn f" href="#" data-book="un tavolo">Prenota online</a></p><div class="cols"><div><b>Dove</b>Via dei Fornaciai 3, Bologna</div><div><b>Orari</b>Mer–Dom 19:30–24</div><div><b>Telefono</b>051 000000</div><div><b>Note</b>Privacy · Allergeni</div></div><div class="big">BRACE</div></footer>
+<script src="assets/kit.js"></script><script>particles($('#em'),{color:'#ff8a2a',up:true,n:90,size:6});shader($('#heat'),['#0a0807','#3a1205','#ff5a1f'],'aurora',1.6)</script></html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ninfea · Quanto tempo hai?</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--bg:#e9e7e2;--k:#111;--o:#ff5a1f;--w:#fbfaf7;--g:#77736c}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--bg);color:var(--k);scroll-behavior:smooth}
+body{font:400 17px/1.5 Space,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-weight:500;letter-spacing:-.045em;line-height:.95}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 3vw}nav b{font-size:24px;letter-spacing:-.04em}nav b i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--o);margin-left:4px}
+.btn{display:inline-block;border:0;background:var(--k);color:var(--w);border-radius:14px;padding:16px 24px;font-weight:500;transition:background .25s,transform .15s}.btn:hover{background:var(--o)}.btn:active{transform:scale(.97)}
+.app{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2vw;padding:0 3vw 3vw;min-height:calc(100vh - 90px)}
+.box{background:var(--w);border-radius:30px;padding:clamp(22px,2.6vw,42px);box-shadow:0 1px 0 #fff inset,0 30px 60px -30px #0003}
+h1{font-size:clamp(46px,5.6vw,96px)}
+.dialwrap{position:relative;width:min(100%,50vh,460px);margin:22px auto 6px;aspect-ratio:1;touch-action:none}
+svg{width:100%;height:100%;overflow:visible}.knob{cursor:grab}
+.read{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.read b{font-size:clamp(70px,8vw,130px);font-weight:400;line-height:.9;letter-spacing:-.07em;font-variant-numeric:tabular-nums}.read span{color:var(--g)}
+input[type=range]{width:100%;accent-color:var(--o)}
+.moods{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.moods button{border:1.5px solid #1113;background:none;border-radius:99px;padding:10px 17px;transition:.2s}
+.moods button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:var(--w)}
+.out{display:flex;flex-direction:column;background:var(--k);color:var(--w)}
+.out h2{font-size:clamp(30px,3vw,48px);margin-bottom:6px}.out>p{color:#aaa49b}
+.bar{display:flex;gap:4px;height:64px;margin:26px 0 8px}.bar div{border-radius:10px;background:var(--c);transition:flex .7s cubic-bezier(.3,1.3,.4,1);min-width:0}
+.scale{display:flex;justify-content:space-between;color:#aaa49b;font-size:13px}
+.steps{list-style:none;margin:20px 0;flex:1}.steps li{display:grid;grid-template-columns:16px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #fff2;animation:slide .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+.steps i{width:16px;height:16px;border-radius:5px;background:var(--c)}.steps strong{font-weight:500;font-size:22px;letter-spacing:-.02em;display:block}.steps small{color:#aaa49b}.steps em{font-style:normal;font-size:22px}
+.total{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.total b{font-size:76px;font-weight:400;letter-spacing:-.06em;line-height:.9}
+.out .btn{background:var(--o);color:var(--k)}.out .btn:hover{background:var(--w)}
+section.pad{padding:12vh 3vw 0}h2.t{font-size:clamp(48px,8vw,140px);margin-bottom:5vh}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2vw}
+.cat{grid-column:span 4;background:var(--w);border-radius:30px;overflow:hidden}.cat:nth-child(-n+2){grid-column:span 6}
+.cat img{width:100%;height:340px;object-fit:cover;display:block;transition:transform .9s}.cat:hover img{transform:scale(1.05)}.cat figure{overflow:hidden}
+.cat>div{padding:26px}.cat h3{font-size:36px;margin-bottom:14px}
+.li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #1112}.li span:last-child{white-space:nowrap;color:var(--g)}.li b{color:var(--k);margin-left:12px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}.p{background:var(--w);border-radius:30px;padding:28px}.p h3{font-size:28px;margin:46px 0 8px}.p small{color:var(--o);font-weight:600}.p i{display:block;width:44px;height:44px;border-radius:50%;background:var(--c)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;margin:12vh 3vw 3vw;padding:40px;border-radius:30px;background:var(--o)}
+@media(max-width:900px){.app,.team{grid-template-columns:1fr}.cat,.cat:nth-child(-n+2){grid-column:span 12}}
+@media(prefers-reduced-motion:reduce){.steps li{animation:none}.bar div{transition:none}}
+</style></head><body>
+<nav><b>ninfea<i></i></b><a class="btn" href="https://centroestetico.farnesestudio.it/">Prenota</a></nav>
+<main class="app">
+  <div class="box"><h1>Quanto tempo hai per te?</h1>
+    <div class="dialwrap" id="wrap"><svg viewBox="-110 -110 220 220" aria-hidden="true"><g id="ticks"></g><path id="arc" fill="none" stroke="#ff5a1f" stroke-width="14" stroke-linecap="round"/><g class="knob" id="knob"><circle r="13" fill="#111"/><circle r="4" fill="#fbfaf7"/></g></svg><div class="read"><b id="num">90</b><span>minuti</span></div></div>
+    <input type="range" id="range" min="20" max="180" step="5" value="90" aria-label="Minuti a disposizione">
+    <div class="moods" id="moods"></div>
+  </div>
+  <div class="box out" aria-live="polite"><h2 id="title"></h2><p id="sub"></p><div class="bar" id="bar"></div><div class="scale"><span>quando entri</span><span id="endlbl"></span></div><ul class="steps" id="steps"></ul><div class="total"><b id="price"></b><a class="btn" href="https://centroestetico.farnesestudio.it/">Prenota questo rituale</a></div></div>
+</main>
+<section class="pad"><h2 class="t">Oppure scegli tu.</h2><div class="grid" id="grid"></div></section>
+<section class="pad"><h2 class="t">Con chi starai.</h2><div class="team" id="team"></div></section>
+<footer id="foot"></footer>
+<script src="assets/data.js"></script>
+<script>
+const D=NINFEA,colors={viso:'#ff5a1f',corpo:'#3d6b57','mani-piedi':'#e8a0a8','ciglia-sopracciglia':'#6f63c9',epilazione:'#d9a72f'};
+const all=D.cats.flatMap(c=>c.items.map(t=>({...t,c:c.id})));
+const moods=[['Staccare',['corpo','viso'],'Spegnere tutto'],['Pelle',['viso','ciglia-sopracciglia'],'Luce sul viso'],['Pronta stasera',['mani-piedi','ciglia-sopracciglia','viso'],'Pronta per uscire'],['Gambe leggere',['corpo','mani-piedi','epilazione'],'Camminare leggera']];
+let mood=0,min=90;
+/* Il rituale più lungo che sta nel tempo scelto, al massimo tre passi e uno per tipo di gesto. */
+function compose(){const pool=all.filter(t=>moods[mood][1].includes(t.c)&&!/inguine|Ceretta gambe/.test(t.n)||mood===3&&/Ceretta gambe/.test(t.n));
+ let best=[],score=-1;
+ const walk=(start,list,time)=>{const cats=new Set(list.map(t=>t.c)).size,first=list.some(t=>t.c===moods[mood][1][0]);const massages=list.filter(t=>t.n.startsWith('Massaggio')).length;if(massages>1)return;
+  const s=time+cats*9+(first?40:0)+((mood===0||mood===3)&&massages?14:0)-list.length;if(list.length&&s>score){score=s;best=list}
+  if(list.length===3)return;for(let i=start;i<pool.length;i++)if(time+pool[i].m<=min)walk(i+1,[...list,pool[i]],time+pool[i].m)};
+ walk(0,[],0);return best.sort((a,b)=>moods[mood][1].indexOf(a.c)-moods[mood][1].indexOf(b.c))}
+const pt=(a,r)=>[Math.sin(a)*r,-Math.cos(a)*r],A=m=>(m/180)*Math.PI*1.5-Math.PI*.75;
+$('#ticks').innerHTML=Array.from({length:37},(_,i)=>{const a=A(i*5),[x,y]=pt(a,i%6?103:100),[X,Y]=pt(a,108);return `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#111" stroke-width="${i%6?.7:2}"/>`}).join('');
+function draw(){
+ const a0=A(0),a=A(min),[x0,y0]=pt(a0,84),[x,y]=pt(a,84);
+ $('#arc').setAttribute('d',`M${x0} ${y0}A84 84 0 ${a-a0>Math.PI?1:0} 1 ${x} ${y}`);$('#knob').setAttribute('transform',`translate(${x} ${y})`);
+ $('#num').textContent=min;$('#range').value=min;
+ const r=compose(),used=r.reduce((s,t)=>s+t.m,0);
+ $('#title').textContent=moods[mood][2];$('#sub').textContent=r.length?`${used} minuti in cabina${min-used>4?`, ${min-used} per rivestirti con calma`:''}.`:'Con così poco tempo, prova ad allargare di qualche minuto.';
+ $('#bar').innerHTML=r.map(t=>`<div style="flex:${t.m};--c:${colors[t.c]}" title="${t.n}"></div>`).join('')+(min>used?`<div style="flex:${min-used};--c:#ffffff14"></div>`:'');
+ $('#endlbl').textContent=`dopo ${dur(min)}`;
+ $('#steps').innerHTML=r.map((t,i)=>`<li style="--c:${colors[t.c]};animation-delay:${i*80}ms"><i></i><div><strong>${t.n}</strong><small>${dur(t.m)}</small></div><em>${t.p} €</em></li>`).join('');
+ $('#price').textContent=r.reduce((s,t)=>s+t.p,0)+' €';}
+const set=v=>{v=Math.max(20,Math.min(180,Math.round(v/5)*5));if(v!==min){min=v;draw()}};
+$('#range').oninput=e=>set(+e.target.value);
+const wrap=$('#wrap');let drag=false;
+const turn=e=>{const b=wrap.getBoundingClientRect(),a=Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2));set((a+Math.PI*.75)/(Math.PI*1.5)*180)};
+wrap.onpointerdown=e=>{drag=true;wrap.setPointerCapture(e.pointerId);turn(e)};wrap.onpointermove=e=>drag&&turn(e);wrap.onpointerup=()=>drag=false;
+$('#moods').innerHTML=moods.map((m,i)=>`<button data-i="${i}" aria-pressed="${!i}">${m[0]}</button>`).join('');
+$$('#moods button').forEach(b=>b.onclick=()=>{mood=+b.dataset.i;$$('#moods button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#grid').innerHTML=D.cats.map(c=>`<article class="cat"><figure><img src="${c.img}" alt="${c.name}" loading="lazy"></figure><div><h3>${c.name}</h3>${c.items.map(t=>`<a class="li" href="${D.book}"><span>${t.n}</span><span>${dur(t.m)}<b>${t.p} €</b></span></a>`).join('')}</div></article>`).join('');
+$('#team').innerHTML=D.team.map((p,i)=>`<div class="p" style="--c:${Object.values(colors)[i]}"><i></i><h3>${p.n}</h3><small>${p.r}</small><p>${p.b}</p></div>`).join('');
+$('#foot').innerHTML=`<div><b>${D.addr}</b><br>${D.tel}</div><div>${D.hours.map(h=>h.join(' · ')).join('<br>')}</div><div>Sito dimostrativo<br>Nomi di fantasia</div>`;
+draw();
+</script></body></html>

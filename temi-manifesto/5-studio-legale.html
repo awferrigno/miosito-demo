@@ -1,0 +1,25 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sarti & Vela · Studio legale</title><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/m.css">
+<style>:root{--bg:#ece6da;--k:#151515;--wine:#6d1330;--ochre:#e0a526;--steel:#b9c6cf}
+.hero{background:var(--wine);color:var(--bg);padding:6vh 4vw 5vh;border-bottom:3px solid var(--k)}.hero h1{font-size:clamp(68px,min(14.5vw,21vh),280px)}.hero mark{background:none;color:var(--ochre)}
+.sign{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px;margin-top:6vh;border-top:3px solid var(--bg);padding-top:28px}.sign p{font-size:23px;max-width:40ch}.sign .btn:not(.alt){background:var(--ochre);color:var(--k)}
+details{border-bottom:3px solid var(--k)}summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(80px,14vw) 1fr auto;align-items:center;gap:20px;padding:14px 4vw}summary::-webkit-details-marker{display:none}
+summary b{font-size:clamp(56px,8vw,130px);font-stretch:75%;line-height:1}summary h3{font-size:clamp(34px,5.6vw,100px)}summary i{font-style:normal;font-size:60px;transition:.25s}details[open] summary i{rotate:45deg}
+details[open]{background:var(--c)}.body{padding:0 4vw 34px calc(4vw + max(80px,14vw) + 20px);font-size:22px}.body ul{margin:0 0 22px 1.1em}.body p{margin-bottom:14px;max-width:52ch}
+.team{display:grid;grid-template-columns:1fr 1fr;border-bottom:3px solid var(--k)}.team>div{min-height:420px;padding:5vh 4vw;display:flex;flex-direction:column;justify-content:space-between;background:var(--c);border-right:3px solid var(--k)}.team em{font-style:normal;font-weight:800;font-stretch:75%;font-size:clamp(140px,22vw,400px);line-height:.8}
+.photo{height:64vh;border-bottom:3px solid var(--k)}.photo img{filter:grayscale(1) contrast(1.15)}
+@media(max-width:860px){.body{padding-left:4vw}.team{grid-template-columns:1fr}}</style></head><body>
+<nav><b>Sarti &amp; Vela</b><div class="menu"><a href="#casa">Studio</a><a href="#aree">Aree</a><a href="#team">Chi siamo</a></div><button class="btn" data-book="">Consulenza</button></nav>
+<main>
+<section data-page="casa"><div class="hero"><h1><span>Prima di</span><span><mark>firmare,</mark></span><span>chiedi.</span></h1><div class="sign"><p>Un'ora di consulenza a prezzo fisso. Esci sapendo se hai ragione, quanto costa farla valere e quanto ci vuole.</p><div class="row"><button class="btn" data-book="">Fissa l'appuntamento · 90 €</button><button class="btn alt" data-demo="la chat WhatsApp">Scrivi su WhatsApp</button></div></div></div>
+<div class="strip" style="background:var(--ochre)" data-t="Contratti ✺ Lavoro ✺ Famiglia ✺ Casa e condominio ✺ Recupero crediti"></div>
+<div class="photo"><img class="cover" src="assets/i/legale-ufficio.webp" alt="La sala riunioni dello studio"></div>
+<div class="pad"><h2>Parliamo<br>italiano.</h2><p style="font-size:23px;max-width:44ch;margin:26px 0">Niente latino se non serve. Ogni passaggio te lo scriviamo in una pagina che puoi rileggere a casa.</p><a class="btn" href="#aree">Di cosa ci occupiamo →</a></div></section>
+<section data-page="aree"><div class="pad line"><h2>Qual è<br>il problema?</h2></div><div id="a"></div></section>
+<section data-page="team"><div class="pad line"><h2>Due, e<br>rispondono.</h2></div><div class="team"><div style="--c:var(--steel)"><em>S</em><div><h3>Avv. Giulia Sarti</h3><p>Famiglia, lavoro. Iscritta all'Ordine di Parma.</p></div></div><div style="--c:var(--ochre)"><em>V</em><div><h3>Avv. Paolo Vela</h3><p>Contratti, immobili, crediti. Iscritto all'Ordine di Parma.</p></div></div></div></section>
+</main>
+<footer class="foot"><div><h3>Sarti &amp; Vela</h3>Piazzale Corte d'Appello 2, Parma</div><div>Lun–Ven 9–13 · 15–19</div><div class="row"><button class="btn" data-demo="la telefonata">Chiama</button><button class="btn alt" data-demo="la chat WhatsApp">WhatsApp</button></div></footer>
+<script src="assets/m.js"></script><script>
+const A=[['Lavoro','Ti hanno licenziato, non ti pagano o ti cambiano mansione.',['Licenziamenti','Differenze di stipendio','Dimissioni per giusta causa'],'var(--ochre)'],['Famiglia','Separazioni, figli, eredità. Con la calma che serve.',['Separazione e divorzio','Affidamento','Successioni'],'var(--steel)'],['Casa','Comprare, affittare, litigare col condominio.',['Compravendite','Sfratti','Condominio'],'var(--ochre)'],['Contratti','Un testo da firmare o da far rispettare.',['Revisione contratti','Inadempimenti','Recupero crediti'],'var(--steel)']];
+window.BOOK={title:'Fissa la consulenza',what:'Argomento',items:A.map(a=>a[0]),times:['09:30','11:00','15:30','17:00','18:00'],closed:[0,6]};
+$('#a').innerHTML=A.map((a,i)=>`<details name="a" style="--c:${a[3]}" ${i?'':'open'}><summary><b>0${i+1}</b><h3>${a[0]}</h3><i>+</i></summary><div class="body"><p>${a[1]}</p><ul>${a[2].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-book="${a[0]}">Parliamone</button></div></details>`).join('');
+</script></body></html>

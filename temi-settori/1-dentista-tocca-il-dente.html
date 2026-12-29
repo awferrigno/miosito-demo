@@ -1,0 +1,70 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arco · Quale dente ti fa male?</title><link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#2036e8;color:#fdf8ec;font-family:Outfit}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0}
+header b{font:400 1.9rem DMSerif}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;min-height:calc(100svh - 6rem);padding-bottom:3rem}
+h1{font:400 clamp(3.4rem,8vw,7.4rem)/.92 DMSerif;letter-spacing:-.02em}
+h1 i{color:#ffd84d;font-style:normal;display:block}
+.sub{font-size:1.2rem;max-width:30ch;margin-top:1.4rem;opacity:.85}
+.mouth{position:relative;aspect-ratio:1/1.08;width:100%;max-width:36rem;margin-inline:auto}
+svg{width:100%;height:100%;overflow:visible}
+.tooth{cursor:pointer;outline:none}
+.tooth path{fill:#fdf8ec;stroke:#0d1a85;stroke-width:2.5;transition:fill .2s,transform .35s cubic-bezier(.2,1.8,.4,1);transform-box:fill-box;transform-origin:center}
+.tooth:hover path,.tooth:focus-visible path{transform:scale(1.22);fill:#fff3c4}
+.tooth.on path{fill:#ffd84d;transform:scale(1.3);animation:ache 1s infinite}
+@keyframes ache{50%{fill:#ff6b4a}}
+.hint{position:absolute;inset:0;margin:auto;width:13ch;height:max-content;text-align:center;font:400 1.6rem/1.15 DMSerif;pointer-events:none;color:#aeb8ff}
+.card{background:#fdf8ec;color:#101a6b;border-radius:2rem;padding:1.6rem;margin-top:2rem;box-shadow:0 30px 60px #0005;min-height:14rem}
+.card h2{font:400 2rem/1.05 DMSerif}
+.card dl{display:flex;gap:2rem;margin:1rem 0}
+.card dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;opacity:.6}
+.card dd{font:400 1.7rem DMSerif}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.chips button{border:1.5px solid #101a6b40;border-radius:99px;padding:.45rem .9rem;line-height:1;font-weight:500}
+.chips [aria-pressed=true]{background:#101a6b;color:#fff}
+.solid{background:#2036e8;color:#fff;border-color:#2036e8}
+.strip{background:#ffd84d;color:#101a6b;padding:1.1rem 0;overflow:hidden;white-space:nowrap;font:400 2rem DMSerif;rotate:-1.5deg;scale:1.04}
+.strip span{display:inline-block;animation:go 30s linear infinite}
+@keyframes go{to{transform:translateX(-50%)}}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;padding:6rem 0}
+.faces figure{aspect-ratio:3/4;border-radius:999px 999px 1.5rem 1.5rem;overflow:hidden;position:relative}
+.faces img{width:100%;height:100%;object-fit:cover}
+.faces figcaption{position:absolute;left:1rem;bottom:1rem;background:#fff;color:#101a6b;padding:.6rem 1rem;border-radius:99px;font-weight:700;line-height:1}
+footer{padding:4rem 0 6rem;text-align:center}footer h2{font:400 clamp(2.6rem,7vw,5.5rem)/1 DMSerif;margin-bottom:2rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.faces{grid-template-columns:1fr}}
+</style>
+<header class="wrap"><b>Arco</b><a class="btn" href="#" data-book="prima visita">Prenota</a></header>
+<main class="wrap hero">
+<div><h1>Quale dente<i>ti fa male?</i></h1><p class="sub">Toccalo. Ti diciamo cosa può essere, quanto dura la visita e quando c’è il primo posto.</p>
+<div class="card" aria-live="polite" id="card"><h2>Nessun dente scelto</h2><p>Tocca un dente nel disegno. Oppure prenota un controllo: 30 minuti, senza fretta.</p></div></div>
+<div class="mouth"><svg viewBox="-260 -285 520 570" id="svg" aria-label="Arcata dentaria: scegli il dente"></svg><p class="hint" id="hint">Tocca il dente</p></div>
+</main>
+<div class="strip" aria-hidden="true"><span>Sedazione cosciente ✦ Urgenze in giornata ✦ Preventivo scritto prima ✦ Rate senza interessi ✦ Sedazione cosciente ✦ Urgenze in giornata ✦ Preventivo scritto prima ✦ Rate senza interessi ✦ </span></div>
+<section class="wrap faces">
+<figure><img src="assets/i/dott-bianchi.webp" alt="La dottoressa durante una visita"><figcaption>Si lavora con gli ingrandimenti</figcaption></figure>
+<figure><img src="assets/i/bambini.webp" alt="Bambina sorridente sulla poltrona"><figcaption>Bambini benvenuti</figcaption></figure>
+<figure><img src="assets/i/sorriso.webp" alt="Sorriso dopo lo sbiancamento"><figcaption>Si esce sorridendo</figcaption></figure>
+</section>
+<footer class="wrap"><h2>Il male non aspetta lunedì.</h2><a class="btn" href="#" data-book="urgenza di oggi">Ho un’urgenza oggi</a></footer>
+<script src="assets/base.js"></script>
+<script>
+const NS='http://www.w3.org/2000/svg',svg=$('#svg');
+const kind=n=>n<3?'incisivo':n<4?'canino':n<6?'premolare':'molare';
+const size={incisivo:[34,36],canino:[34,40],premolare:[40,40],molare:[50,48]};
+for(const up of[1,-1])for(const side of[-1,1])for(let n=1;n<=8;n++){
+ const a=(n-.5)/8*1.42, x=side*Math.sin(a)*205, y=-up*(Math.cos(a)*225+22), k=kind(n), [w,h]=size[k];
+ const g=document.createElementNS(NS,'g');g.setAttribute('class','tooth');g.setAttribute('tabindex','0');g.setAttribute('role','button');
+ const name=`${k} ${up>0?'superiore':'inferiore'} ${side<0?'destro':'sinistro'}`;g.setAttribute('aria-label',name+' numero '+n);
+ g.setAttribute('transform',`translate(${x} ${y}) rotate(${side*a*up*57})`);
+ const p=document.createElementNS(NS,'path'),rx=w/2,ry=h/2,r=k==='incisivo'?10:k==='canino'?17:15;
+ p.setAttribute('d',`M${-rx+r},${-ry}Q0,${-ry+(k==='molare'?9:0)} ${rx-r},${-ry}Q${rx},${-ry} ${rx},${-ry+r}V${ry-r}Q${rx},${ry} ${rx-r},${ry}Q0,${ry-(k==='molare'?9:0)} ${-rx+r},${ry}Q${-rx},${ry} ${-rx},${ry-r}V${-ry+r}Q${-rx},${-ry} ${-rx+r},${-ry}Z`);
+ g.append(p);svg.append(g);
+ const pick=()=>{$$('.tooth').forEach(t=>t.classList.toggle('on',t===g));$('#hint').textContent=name;show(name,k,'freddo')};
+ g.onclick=pick;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
+}
+const feel={freddo:['Sensibilità o carie iniziale','30 min','da 60 €','domani, 09:30'],'masticando':['Otturazione o incrinatura','45 min','da 90 €','domani, 15:00'],'sempre':['Possibile infiammazione del nervo','60 min','da 180 €','oggi, 18:15'],'gonfiore':['Possibile ascesso: non aspettare','30 min','da 60 €','oggi, 13:40']};
+function show(name,k,f){const [t,d,p,w]=feel[f];
+ $('#card').innerHTML=`<h2>${t}</h2><div class="chips" role="group" aria-label="Quando fa male">${Object.keys(feel).map(x=>`<button aria-pressed="${x===f}" data-f="${x}">${x==='freddo'?'col freddo':x}</button>`).join('')}</div><dl><div><dt>Visita</dt><dd>${d}</dd></div><div><dt>Costo</dt><dd>${p}</dd></div><div><dt>Primo posto</dt><dd>${w}</dd></div></dl><a class="btn solid" href="#" data-book="${name}, ${w}">Prendo ${w}</a><p style="font-size:.8rem;opacity:.6;margin-top:.8rem">Indicazione di massima: la diagnosi la fa il dentista in visita.</p>`;
+ $$('.chips button').forEach(b=>b.onclick=()=>show(name,k,b.dataset.f))}
+</script></html>

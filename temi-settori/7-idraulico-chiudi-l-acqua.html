@@ -1,0 +1,56 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volta · Perde? Chiudi l’acqua</title><link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#ffd500;color:#101010;font-family:Space;transition:background .8s}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;position:relative;z-index:3}header b{font:700 1.7rem Space;letter-spacing:-.05em}
+.flood{position:relative;z-index:2;min-height:calc(100svh - 5.6rem);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:2rem}
+h1{font:700 clamp(3.6rem,10vw,9rem)/.86 Space;letter-spacing:-.065em;text-transform:uppercase}
+.sub{font-size:1.25rem;max-width:30ch;margin:1.6rem 0}
+#water{position:fixed;left:0;bottom:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.valvebox{text-align:center;position:relative;z-index:3}
+.valve{width:min(22rem,80vw);aspect-ratio:1;touch-action:none;cursor:grab;border-radius:50%}
+.valve:active{cursor:grabbing}.valve svg{width:100%;height:100%;filter:drop-shadow(0 20px 20px #0005)}
+.meter{height:16px;border:3px solid;border-radius:99px;margin:1.4rem auto 0;max-width:20rem;overflow:hidden}.meter i{display:block;height:100%;width:0;background:#101010}
+.after{display:none}.safe{background:#f4f1ea}.safe .before{display:none}.safe .after{display:block}
+.dark{background:#101010;color:#ffd500;border-color:#101010}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);border-top:4px solid #101010;position:relative;z-index:3;background:#f4f1ea}
+.jobs a{padding:2.4rem 1.6rem;border-right:4px solid #101010;border-bottom:4px solid #101010;transition:.2s}.jobs a:hover{background:#101010;color:#ffd500}
+.jobs b{display:block;font:700 2rem/1 Space;text-transform:uppercase;margin-bottom:.6rem}.jobs strong{display:block;font-size:2.6rem;margin-top:1rem}
+.photo{position:relative;z-index:3}.photo img{width:100%;height:70vh;object-fit:cover;filter:grayscale(1) contrast(1.2)}
+.photo p{position:absolute;left:1.2rem;right:1.2rem;bottom:3rem;font:700 clamp(2rem,6vw,5rem)/.95 Space;color:#ffd500;text-transform:uppercase;text-shadow:0 4px 20px #000}
+@media(max-width:820px){.flood{grid-template-columns:1fr;padding:2rem 0 5rem}.jobs{grid-template-columns:1fr}}
+</style>
+<canvas id="water" aria-hidden="true"></canvas>
+<header class="wrap"><b>VOLTA / idraulica</b><a class="btn" href="#" data-book="chiamata urgente">Chiama ora</a></header>
+<main class="wrap flood">
+<div><div class="before"><h1>Perde?<br>Chiudi l’acqua.</h1><p class="sub">Gira il volante verso destra, come faresti con quello vero. Poi ci pensiamo noi.</p></div>
+<div class="after" role="status"><h1>Bene.<br>Ora arriviamo.</h1><p class="sub">A casa tua in circa <b>40 minuti</b>. Il prezzo dell’uscita è 60 €, detto prima.</p><p><a class="btn dark" href="#" data-book="intervento urgente a casa">Mandate un idraulico</a> <button class="btn" id="again">Riapri il rubinetto</button></p></div></div>
+<div class="valvebox">
+<div class="valve" id="valve" role="slider" tabindex="0" aria-label="Volante dell’acqua: gira verso destra per chiudere" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<svg viewBox="-110 -110 220 220" id="wheel"><circle r="88" fill="none" stroke="#e0241b" stroke-width="30"/><g stroke="#e0241b" stroke-width="18" stroke-linecap="round"><path d="M0-80V80M-70-40 70 40M-70 40 70-40"/></g><circle r="30" fill="#101010"/><circle r="10" fill="#ffd500"/><circle cy="-88" r="7" fill="#fff"/></svg></div>
+<div class="meter"><i id="bar"></i></div><p style="margin-top:.8rem;font-weight:700" id="hint">↻ trascina in tondo, o tieni premuta la freccia destra</p></div>
+</main>
+<section class="jobs">
+<a href="#" data-book="perdita d’acqua"><b>Perdite</b>Ricerca del guasto senza spaccare mezzo bagno.<strong>da 90 €</strong></a>
+<a href="#" data-book="caldaia"><b>Caldaia</b>Manutenzione, bollino e pronto intervento.<strong>da 80 €</strong></a>
+<a href="#" data-book="bagno nuovo"><b>Bagno nuovo</b>Un solo referente, data di fine scritta.<strong>da 4.500 €</strong></a>
+</section>
+<section class="photo"><img src="assets/i/artigiano-bagno.webp" alt="L’idraulico al lavoro in bagno"><p>Lasciamo pulito.<br>Sul serio.</p></section>
+<script src="assets/base.js"></script>
+<script>
+const v=$('#valve'),wheel=$('#wheel'),c=$('#water'),x=c.getContext('2d');let turn=0,last=null,level=.22,drops=[];const NEED=720;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function set(t){turn=Math.max(0,Math.min(NEED,t));const p=turn/NEED;wheel.style.transform=`rotate(${turn}deg)`;$('#bar').style.width=p*100+'%';v.setAttribute('aria-valuenow',Math.round(p*100));
+ const safe=p>=1;document.body.classList.toggle('safe',safe);$('#hint').textContent=safe?'Acqua chiusa ✓':p>.05?'Ancora, continua a girare…':'↻ trascina in tondo, o tieni premuta la freccia destra'}
+const ang=e=>{const r=v.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);last=ang(e)};v.onpointerup=()=>last=null;
+v.onpointermove=e=>{if(last===null)return;const a=ang(e);let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;set(turn+d)};
+v.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();set(turn+45)}if(e.key==='ArrowLeft'){e.preventDefault();set(turn-45)}};
+$('#again').onclick=()=>set(0);
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);
+function frame(t){const open=1-turn/NEED,w=c.width,h=c.height;const target=turn>=NEED?0:.06+.2*open;level+=(target-level)*.02;x.clearRect(0,0,w,h);
+ if(!still&&Math.random()<open*.5)drops.push({x:Math.random()*w,y:-20,s:6+Math.random()*6});
+ x.fillStyle='#2e8bff';drops=drops.filter(d=>{d.y+=d.s+=.35;x.beginPath();x.ellipse(d.x,d.y,3,9,0,0,7);x.fill();return d.y<h*(1-level)});
+ if(level>.004){const top=h*(1-level*Math.max(0,1-scrollY/(h*.5)));x.fillStyle='#2e8bffd9';x.beginPath();x.moveTo(0,h);for(let i=0;i<=w+20;i+=20)x.lineTo(i,top+Math.sin(i/90+t/420)*14*(open+.15));x.lineTo(w,h);x.fill()}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></html>

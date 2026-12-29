@@ -1,0 +1,29 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lacca · Centro estetico</title><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/m.css">
+<style>:root{--bg:#fbeee6;--k:#2a0f2e;--fux:#ff2e88;--lime:#d9f24b;--lav:#c8b6ff;--or:#ff7a2f}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;border-bottom:3px solid var(--k)}
+.hero h1{grid-column:1/-1;background:var(--fux);padding:4vh 3vw;font-size:clamp(64px,min(15.5vw,19vh),290px);border-bottom:3px solid var(--k);text-align:center}
+.hero figure{height:56vh;min-height:300px;border-right:3px solid var(--k);overflow:hidden;position:relative}.hero figure img{transition:.6s}.hero figure:hover img{transform:scale(1.08)}
+.hero figcaption{position:absolute;left:16px;bottom:16px;background:var(--lime);border:3px solid var(--k);border-radius:99px;padding:6px 18px;font-weight:800}
+.say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;background:var(--lime)}.say p{font-size:28px;max-width:30ch;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.t{border:3px solid var(--k);border-radius:200px 200px 26px 26px;padding:56px 24px 24px;text-align:center;background:var(--c);display:flex;flex-direction:column;gap:12px;align-items:center;transition:.25s}.t:hover{translate:0 -10px;box-shadow:0 10px 0 var(--k)}.t b{font-size:64px;font-stretch:75%;line-height:1}
+.packs{background:var(--k);color:var(--bg)}.pk{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center;border-top:3px solid var(--bg);padding:28px 0}
+.dots{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.dots i{width:30px;height:30px;border-radius:50%;border:3px solid var(--fux)}.dots i.f{background:var(--fux)}.pk b{font-size:54px;font-stretch:75%}.pk .btn{background:var(--lime);color:var(--k);border-color:var(--lime)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:0 4vw 40px}.gal img{height:62vh;width:min(440px,80vw);object-fit:cover;border-radius:999px;border:3px solid var(--k);scroll-snap-align:center;flex:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr 1fr 1fr}.hero figure{height:34vh;min-height:220px}.hero figcaption{font-size:12px;left:6px;padding:4px 8px}.pk{grid-template-columns:1fr auto}.pk>div{grid-column:1/-1}}</style></head><body>
+<nav><b>Lacca</b><div class="menu"><a href="#trattamenti">Trattamenti</a><a href="#pacchetti">Pacchetti</a><a href="#lavori">Lavori</a></div><button class="btn" data-book="">Prenota</button></nav>
+<header class="hero"><h1>Fatti bella.<br>O no.</h1><figure><img class="cover" src="assets/i/mani.webp" alt="Manicure"><figcaption>Mani</figcaption></figure><figure><img class="cover" src="assets/i/viso.webp" alt="Trattamento viso"><figcaption>Viso</figcaption></figure><figure><img class="cover" src="assets/i/ciglia.webp" alt="Ciglia"><figcaption>Sguardo</figcaption></figure></header>
+<div class="say pad line"><p>Fai quello che ti va, per come ti va. Noi mettiamo le mani buone e l'orario giusto.</p><button class="btn" data-book="">Scegli l'orario</button></div>
+<div class="strip" style="background:var(--lav)" data-t="Semipermanente ✺ Laminazione ✺ Pulizia viso ✺ Laser ✺ Massaggio"></div>
+<section class="pad" id="trattamenti"><h2>Il menu.</h2><div class="tabs chips" id="tabs"></div><div class="list" id="list"></div></section>
+<section class="pad packs" id="pacchetti"><h2>A pacchetti<br>costa meno.</h2><div id="packs" style="margin-top:40px"></div></section>
+<section id="lavori"><div class="pad"><h2>Fatti<br>qui.</h2></div><div class="gal" tabindex="0" aria-label="Galleria dei lavori"><img src="assets/i/mani.webp" alt="Unghie"><img src="assets/i/ciglia.webp" alt="Ciglia"><img src="assets/i/colore.webp" alt="Colore capelli"><img src="assets/i/viso.webp" alt="Viso"><img src="assets/i/massaggio.webp" alt="Massaggio"><img src="assets/i/pietre.webp" alt="Pietre calde"></div></section>
+<footer class="foot"><div><h3>Lacca</h3>Strada Farini 40, Parma</div><div>Mar–Sab 9:30–19:30</div><div class="row"><button class="btn" data-demo="la telefonata">Chiama</button><button class="btn alt" data-demo="la chat WhatsApp">WhatsApp</button></div></footer>
+<script src="assets/m.js"></script><script>
+const M={Mani:[['Semipermanente',45,28],['Ricostruzione gel',90,55],['Pedicure estetico',50,35]],Viso:[['Pulizia profonda',60,55],['Laminazione ciglia',50,45],['Sopracciglia',20,14]],Corpo:[['Massaggio rilassante',50,50],['Ceretta gambe',40,25],['Laser ascelle',20,40]]},col=['var(--lav)','var(--lime)','var(--or)'];
+window.BOOK={title:'Prenota',what:'Trattamento',items:Object.values(M).flat().map(t=>t[0]),times:['09:30','11:15','13:00','15:45','18:00'],closed:[0,1]};
+function show(k){$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));$('#list').innerHTML=M[k].map((t,i)=>`<article class="t" style="--c:${col[i]}"><h3>${t[0]}</h3><span>${t[1]} minuti</span><b>${t[2]}€</b><button class="btn" data-book="${t[0]}">Prenota</button></article>`).join('')}
+$('#tabs').innerHTML=Object.keys(M).map(k=>`<button type="button">${k}</button>`).join('');$('#tabs').onclick=e=>e.target.matches('button')&&show(e.target.textContent);show('Mani');
+$('#packs').innerHTML=[['Laser ascelle',8,'240 €','invece di 320'],['Massaggio rilassante',5,'215 €','invece di 250'],['Semipermanente',10,'240 €','invece di 280']].map(p=>`<div class="pk"><div><h3>${p[0]}</h3><div class="dots" aria-label="${p[1]} sedute">${Array.from({length:p[1]},(_,i)=>`<i class="${i?'':'f'}"></i>`).join('')}</div></div><div><b>${p[2]}</b><br>${p[3]}</div><button class="btn" data-book="${p[0]}">Inizia</button></div>`).join('');
+</script></body></html>

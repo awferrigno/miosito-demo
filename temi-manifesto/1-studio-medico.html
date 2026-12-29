@@ -1,0 +1,32 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio Cardine · Studio medico</title><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/m.css">
+<style>:root{--bg:#f3efe4;--k:#0f1a2b;--a:#2347e8;--b:#ff6a3d;--c:#bfe8d4;--d:#ffd84a}
+.hero{background:var(--a);color:var(--bg)}.hero h1{padding:5vh 4vw 0}.hero h1 em{font-style:normal;color:var(--d)}
+.under{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:3px solid var(--k);margin-top:4vh;color:var(--k)}
+.under>div{padding:28px 4vw;border-left:3px solid var(--k);min-height:300px}.under>div:first-child{border:0;background:var(--bg)}.under>div:nth-child(2){padding:0;background:var(--c)}.under>div:last-child{background:var(--b)}
+.under p{font-size:21px;margin-bottom:20px;max-width:28ch}.big{font-size:110px;font-weight:800;font-stretch:75%;line-height:.9}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:3px solid var(--k)}
+.tile{grid-column:span 2;min-height:300px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;border-top:3px solid var(--k);border-right:3px solid var(--k);background:var(--t,var(--bg));cursor:pointer;text-align:left;border-bottom:0;border-left:0}
+.tile:nth-child(-n+2){grid-column:span 3}.tile h3{font-size:clamp(34px,4.4vw,74px)}.tile b{font-size:26px}.tile:hover{background:var(--k);color:var(--bg)}
+.doc{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--k);background:var(--t)}.doc:nth-child(even) figure{order:2}
+.doc figure{height:70vh;min-height:380px;border-inline:3px solid var(--k)}.doc div{padding:6vh 4vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+.where{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:860px){.under{grid-template-columns:1fr}.under>div{border-left:0}.tile,.tile:nth-child(-n+2){grid-column:span 6;min-height:220px}.doc figure{order:0!important;height:50vh}}</style></head><body>
+<nav><b>Studio Cardine</b><div class="menu"><a href="#casa">Studio</a><a href="#visite">Visite</a><a href="#medici">Medici</a><a href="#dove">Dove</a></div><button class="btn" data-book="">Prenota</button></nav>
+<main>
+<section data-page="casa">
+ <div class="hero"><h1><span>Come</span><span><em>stai,</em> davvero?</span></h1>
+  <div class="under split"><div><p>Cinque tipi di visita nello stesso studio. Il primo posto libero lo vedi subito, senza telefonare.</p><button class="btn" data-book="">Prenota una visita</button></div><div><img class="cover" src="assets/i/medico-3.webp" alt="Medico a colloquio con un paziente"></div><div><div class="big">48h</div><p>Entro due giorni lavorativi il referto è nella tua email.</p></div></div></div>
+ <div class="strip" style="background:var(--d)" data-t="Cardiologia ✺ Dermatologia ✺ Nutrizione ✺ Ortopedia ✺ Medicina generale"></div>
+ <div class="pad"><h2>Prima si ascolta.<br>Poi si prescrive.</h2><p style="font-size:22px;max-width:46ch;margin-top:24px">Le prime visite durano 40 minuti. Il tempo serve a capire, non a compilare.</p><br><a class="btn" href="#visite">Vedi le visite →</a></div>
+</section>
+<section data-page="visite"><div class="pad"><h2>Scegli<br>la visita.</h2></div><div class="tiles" id="v"></div></section>
+<section data-page="medici"><div class="pad"><h2>Chi ti<br>visita.</h2></div><div id="m"></div></section>
+<section data-page="dove"><div class="where split"><div class="pad"><h2>Passa<br>di qui.</h2><p style="font-size:24px;margin:28px 0">Via dei Mille 14, Parma<br>Lun–Ven 8–19 · Sab 9–13</p><div class="row"><button class="btn" data-demo="la telefonata">Chiama</button><button class="btn alt" data-demo="la chat WhatsApp">WhatsApp</button></div></div><div data-map="Studio Cardine|Via dei Mille 14"></div></div></section>
+</main>
+<footer class="foot"><div><h3>Studio Cardine</h3>Via dei Mille 14, Parma</div><div>Direttore sanitario: dott.ssa Elena Montani<br>Sito dimostrativo</div></footer>
+<script src="assets/m.js"></script><script>
+const V=[['Cardiologia','Visita con ECG','110 €','var(--b)'],['Dermatologia','Controllo dei nei','90 €','var(--c)'],['Ortopedia','Schiena, ginocchio, spalla','100 €','var(--d)'],['Nutrizione','Piano alimentare','80 €','var(--bg)'],['Medicina generale','Certificati e controlli','50 €','var(--bg)']];
+window.BOOK={title:'Prenota la visita',what:'Visita',items:V.map(v=>v[0]),times:['08:40','09:20','11:00','15:40','17:20']};
+$('#v').innerHTML=V.map(v=>`<button class="tile" style="--t:${v[3]}" data-book="${v[0]}"><h3>${v[0]}</h3><span>${v[1]}</span><b>${v[2]} · prenota →</b></button>`).join('');
+$('#m').innerHTML=[['Elena Montani','Cardiologia','dott-montani','var(--c)','Cardiologia'],['Marco Bianchi','Ortopedia','dott-bianchi','var(--d)','Ortopedia'],['Sara Ferraresi','Dermatologia','dott-ferraresi','var(--b)','Dermatologia']].map(d=>`<article class="doc split" style="--t:${d[3]}"><figure><img class="cover" src="assets/i/${d[2]}.webp" alt="${d[0]}"></figure><div><h3>${d[0]}</h3><p style="font-size:22px">${d[1]}</p><button class="btn" data-book="${d[4]}">Prenota</button></div></article>`).join('');
+</script></body></html>

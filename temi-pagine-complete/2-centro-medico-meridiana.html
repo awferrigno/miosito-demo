@@ -1,0 +1,63 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meridiana · Centro medico</title><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--g:#062d24;--l:#d9ff5c;--p:#eef2ea;--navbg:#062d24e6;--navink:#eef2ea}
+body{background:var(--p);color:var(--g);font-family:Hanken}
+.nav{color:#eef2ea}.logo{font:800 1.5rem Hanken;letter-spacing:-.05em}
+.btn.l{background:var(--l);border-color:var(--l);color:var(--g)}
+.hero{background:var(--g);color:var(--p);min-height:100svh;display:grid;grid-template-columns:1.15fr 1fr;gap:1rem;padding:6rem clamp(1rem,3vw,2rem) 1.5rem}
+.hero .txt{display:flex;flex-direction:column;justify-content:flex-end;padding:1rem clamp(0rem,2vw,2rem) 1rem}
+h1{font:300 clamp(3.6rem,8.2vw,8.4rem)/.92 Hanken;letter-spacing:-.06em}
+h1 b{font-weight:800;color:var(--l);display:block}
+.hero p{max-width:38ch;font-size:1.15rem;margin:2rem 0}
+.hero .ph{border-radius:1.6rem;min-height:24rem}.hero .ph img{position:absolute;inset:-8% 0;height:116%}
+.pill{position:absolute;left:1.2rem;bottom:1.2rem;background:var(--p);color:var(--g);border-radius:1.2rem;padding:1rem 1.3rem;font-weight:700}
+.pill i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:#1fbf6b;margin-right:.5rem;box-shadow:0 0 0 .35rem #1fbf6b33}
+.tick{background:var(--l);white-space:nowrap;overflow:hidden;padding:1rem 0;font:800 1.5rem Hanken;letter-spacing:-.02em}
+.tick span{display:inline-block;animation:go 35s linear infinite}@keyframes go{to{transform:translateX(-50%)}}
+h2{font:300 clamp(2.8rem,6vw,6rem)/.98 Hanken;letter-spacing:-.05em;margin-bottom:3.5rem}h2 b{font-weight:800}
+.spec a{display:grid;grid-template-columns:4rem 1fr 1fr auto;gap:1rem;align-items:center;padding:2rem .5rem;border-top:1px solid #062d2433;transition:.4s;position:relative}
+.spec a:last-child{border-bottom:1px solid #062d2433}
+.spec a:hover{background:var(--g);color:var(--p);padding-inline:2rem;border-radius:1.2rem}
+.spec b{font:700 clamp(1.8rem,3.6vw,3.2rem) Hanken;letter-spacing:-.04em}.spec em{font-style:normal;opacity:.7}
+.arr{width:3.4rem;height:3.4rem;border-radius:50%;border:2px solid;display:grid;place-items:center;font-size:1.5rem;transition:.4s}
+.spec a:hover .arr{background:var(--l);border-color:var(--l);color:var(--g);rotate:45deg}
+#hov{position:fixed;width:18rem;height:22rem;object-fit:cover;border-radius:1.2rem;pointer-events:none;z-index:20;opacity:0;scale:.7;transition:opacity .3s,scale .3s;translate:-50% -50%}
+.path{background:var(--g);color:var(--p)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.step{border:1px solid #eef2ea2e;border-radius:1.6rem;padding:1.8rem;min-height:21rem;display:flex;flex-direction:column;justify-content:space-between}
+.step b{font:200 6rem/1 Hanken;color:var(--l)}.step h3{font-size:1.5rem;margin-bottom:.5rem}
+.step:last-child{background:var(--l);color:var(--g);border:0}.step:last-child b{color:var(--g)}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.docs .ph{aspect-ratio:3/4.3;border-radius:1.6rem}.docs img{transition:scale .8s}.docs figure:hover img{scale:1.08}
+.docs figcaption{padding:1rem .2rem;font:800 1.35rem Hanken;letter-spacing:-.02em}.docs small{display:block;font-weight:500;font-size:.95rem;opacity:.7}
+footer{background:var(--g);color:var(--p);margin:0 1rem 1rem;border-radius:2rem;padding:clamp(2rem,6vw,6rem)}
+footer h2{color:var(--l);font-size:clamp(3rem,9vw,9rem)}
+.cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;border-top:1px solid #eef2ea2e;padding-top:2rem;margin-top:3rem}
+@media(max-width:860px){.hero,.steps,.cols{grid-template-columns:1fr}.docs{grid-template-columns:1fr 1fr}.spec a{grid-template-columns:1fr auto}.spec a span:first-child,.spec em{display:none}#hov{display:none}.step{min-height:14rem}}
+</style>
+<nav class="nav"><a class="logo" href="#">meridiana.</a><ul><li><a href="#spec">Specialità</a></li><li><a href="#percorso">Come funziona</a></li><li><a href="#medici">Medici</a></li></ul><a class="btn l" href="#" data-book="una visita">Prenota visita</a></nav>
+<header class="hero"><div class="txt"><h1 class="rv">La salute<b>senza code.</b></h1><p class="rv" style="--d:.15s">Dodici specialità sotto lo stesso tetto, a Milano. Prenoti online, arrivi, entri all’orario scritto.</p><p class="rv" style="--d:.25s"><a class="btn l" href="#" data-book="una visita">Trova il primo posto libero</a></p></div><figure class="ph cv"><img class="par" data-s=".08" src="assets/i/medico-3.webp" alt="Una dottoressa del centro"><span class="pill"><i></i>Primo posto libero: oggi, 16:40</span></figure></header>
+<div class="tick" aria-hidden="true"><span>Cardiologia ✳ Dermatologia ✳ Ginecologia ✳ Ortopedia ✳ Ecografie ✳ Analisi ✳ Fisioterapia ✳ Cardiologia ✳ Dermatologia ✳ Ginecologia ✳ Ortopedia ✳ Ecografie ✳ Analisi ✳ Fisioterapia ✳ </span></div>
+<section class="pad" id="spec"><h2 class="rv">Di cosa<br><b>hai bisogno?</b></h2><div class="spec">
+<a class="rv" href="#" data-book="visita cardiologica" data-img="medico-1"><span>01</span><b>Cuore</b><em>Visita, elettrocardiogramma, holter · da 90 €</em><span class="arr">→</span></a>
+<a class="rv" href="#" data-book="visita dermatologica" data-img="medico-2"><span>02</span><b>Pelle</b><em>Mappa dei nei, acne, piccoli interventi · da 80 €</em><span class="arr">→</span></a>
+<a class="rv" href="#" data-book="visita ortopedica" data-img="medico-4"><span>03</span><b>Ossa e muscoli</b><em>Ortopedia e fisioterapia · da 70 €</em><span class="arr">→</span></a>
+<a class="rv" href="#" data-book="visita ginecologica" data-img="medico-3"><span>04</span><b>Donna</b><em>Ginecologia ed ecografie · da 100 €</em><span class="arr">→</span></a>
+<a class="rv" href="#" data-book="analisi" data-img="ambulatorio"><span>05</span><b>Analisi</b><em>Prelievi dalle 7:30, referti online · da 15 €</em><span class="arr">→</span></a>
+</div><img id="hov" alt="" src="assets/i/medico-1.webp"></section>
+<section class="pad path" id="percorso"><h2 class="rv">Quattro passi.<br><b>Nessuna sorpresa.</b></h2><div class="steps">
+<div class="step rv"><b>1</b><div><h3>Scegli</h3>Specialità, medico e orario, con il prezzo già scritto.</div></div>
+<div class="step rv" style="--d:.1s"><b>2</b><div><h3>Conferma</h3>Ricevi il riepilogo e cosa portare con te.</div></div>
+<div class="step rv" style="--d:.2s"><b>3</b><div><h3>Arriva</h3>Entri all’orario. Se c’è ritardo ti avvisiamo prima.</div></div>
+<div class="step rv" style="--d:.3s"><b>4</b><div><h3>Referto</h3>Lo trovi online, senza tornare a ritirarlo.</div></div>
+</div></section>
+<section class="pad" id="medici"><h2 class="rv">Persone,<br><b>non reparti.</b></h2><div class="docs">
+<figure class="rv"><div class="ph"><img src="assets/i/medico-1.webp" alt="Dott. Ferri"></div><figcaption>Dott. Ferri<small>Cardiologo</small></figcaption></figure>
+<figure class="rv" style="--d:.1s"><div class="ph"><img src="assets/i/medico-2.webp" alt="Dott.ssa Leone"></div><figcaption>Dott.ssa Leone<small>Dermatologa</small></figcaption></figure>
+<figure class="rv" style="--d:.2s"><div class="ph"><img src="assets/i/medico-3.webp" alt="Dott.ssa Riva"></div><figcaption>Dott.ssa Riva<small>Ginecologa</small></figcaption></figure>
+<figure class="rv" style="--d:.3s"><div class="ph"><img src="assets/i/medico-4.webp" alt="Dott. Sala"></div><figcaption>Dott. Sala<small>Ortopedico</small></figcaption></figure>
+</div></section>
+<footer><h2 class="rv">Stai bene.<br><b>Passa presto.</b></h2><a class="btn l" href="#" data-book="una visita">Prenota online</a><div class="cols"><div><b>meridiana.</b><br>Poliambulatorio · Via della Salute 28, Milano</div><div>Lun–Ven 7:30–20<br>Sab 8–13</div><div>02 000 0000<br>info@meridiana.example</div><div>Privacy<br>Direzione sanitaria</div></div></footer>
+<script src="assets/kit.js"></script><script>
+const h=$('#hov');$$('.spec a').forEach(a=>{a.onpointerenter=()=>{h.src=`assets/i/${a.dataset.img}.webp`;h.style.opacity=1;h.style.scale=1};a.onpointerleave=()=>{h.style.opacity=0;h.style.scale=.7};a.onpointermove=e=>{h.style.left=e.clientX+160+'px';h.style.top=e.clientY+'px'}});
+</script></html>

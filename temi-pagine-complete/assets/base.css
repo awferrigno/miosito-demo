@@ -1,0 +1,27 @@
+@font-face{font-family:Bodoni;src:url(f/bodoni-moda.woff2) format('woff2');font-style:normal;font-weight:400 900;font-display:swap}
+@font-face{font-family:Bodoni;src:url(f/bodoni-moda-italic.woff2) format('woff2');font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(f/fraunces.woff2) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(f/fraunces-italic.woff2) format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url(f/instrument-serif.woff2) format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Instrument;src:url(f/instrument-serif-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:DMSerif;src:url(f/dm-serif-display.woff2) format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Space;src:url(f/space-grotesk.woff2) format('woff2');font-style:normal;font-weight:300 700;font-display:swap}
+@font-face{font-family:Manrope;src:url(f/manrope.woff2) format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
+@font-face{font-family:Outfit;src:url(f/outfit.woff2) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Jost;src:url(f/jost.woff2) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(f/figtree.woff2) format('woff2');font-style:normal;font-weight:300 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(f/hanken-grotesk.woff2) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3.2rem;padding:0 1.6em;border-radius:99px;font-weight:700;line-height:1;border:2px solid currentColor}
+.wrap{width:min(1200px,100% - 2.4rem);margin-inline:auto}
+.demo{position:fixed;left:.6rem;bottom:.6rem;z-index:90;font:600 .7rem/1 system-ui;background:#000c;color:#fff;padding:.55rem .8rem;border-radius:99px}
+.toast{position:fixed;left:50%;bottom:3rem;z-index:100;transform:translate(-50%,200%);width:min(30rem,calc(100% - 2rem));background:#fff;color:#111;border-radius:1rem;padding:1rem 1.2rem;box-shadow:0 20px 60px #0007;font:500 .95rem/1.45 system-ui;transition:transform .5s cubic-bezier(.2,1.2,.3,1),visibility .5s;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+:focus-visible{outline:3px solid #4da3ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

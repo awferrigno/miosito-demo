@@ -1,0 +1,55 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marta Grana · Fotografa</title><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--navbg:#0a0a0acc;--navink:#f1ede6}
+body{background:#0a0a0a;color:#f1ede6;font-family:Hanken}
+.nav{color:#fff}.logo{font:italic 400 1.9rem Instrument}.btn.f{background:#f1ede6;border-color:#f1ede6;color:#0a0a0a}
+.hero{height:100svh;min-height:38rem;overflow:hidden;display:grid;place-items:center}
+.cols3{position:absolute;inset:-10% -5%;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;rotate:-6deg;scale:1.1;filter:brightness(.55)}
+.col_{display:flex;flex-direction:column;gap:1rem;animation:up 38s linear infinite}.col_:nth-child(even){animation-direction:reverse;animation-duration:50s}
+.col_ img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.4rem}
+@keyframes up{to{translate:0 calc(-50% - .5rem)}}
+h1{position:relative;font:400 clamp(5rem,18vw,18rem)/.8 Instrument;text-align:center;letter-spacing:-.04em;text-shadow:0 10px 80px #000}
+h1 i{display:block}
+.hero p{position:absolute;bottom:2.5rem;left:0;right:0;text-align:center;letter-spacing:.4em;text-transform:uppercase;font-size:.72rem}
+.series{height:400vh}.series .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:6rem 6vw 3rem;transition:opacity .8s,visibility .8s;opacity:0;visibility:hidden;background:var(--bg)}
+.slide.on{opacity:1;visibility:visible}.slide .ph{height:78svh;justify-self:center;aspect-ratio:3/4;max-width:100%}.slide .ph img{scale:1.2;transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}.slide.on img{scale:1}
+.slide h2{font:400 clamp(3.4rem,9vw,9rem)/.85 Instrument}.slide p{max-width:36ch;margin-top:1.6rem;font-size:1.1rem}.slide small{letter-spacing:.3em;text-transform:uppercase}
+.bar{position:absolute;left:6vw;right:6vw;bottom:1.6rem;height:2px;background:#fff3}.bar i{display:block;height:100%;background:#fff;width:calc(var(--p)*100%)}
+.paper{background:#f1ede6;color:#111}
+h2.t{font:400 clamp(3rem,8vw,8rem)/.9 Instrument}
+.about{display:grid;grid-template-columns:5fr 7fr;gap:5rem;align-items:center}
+.polar{background:#fff;padding:1rem 1rem 4rem;rotate:-4deg;box-shadow:0 30px 60px #0003;position:relative}.polar img{aspect-ratio:4/5;width:100%;object-fit:cover}.polar span{position:absolute;bottom:1rem;left:1.4rem;font:italic 1.8rem Instrument}
+.about .words{font:400 clamp(1.9rem,3.2vw,3rem)/1.25 Instrument;margin-top:2rem}
+.sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:4rem}
+.sheet figure{aspect-ratio:1;overflow:hidden;position:relative;cursor:zoom-in}.sheet img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:.6s}.sheet figure:hover img{filter:none;scale:1.1}
+.sheet figure:nth-child(1),.sheet figure:nth-child(6){grid-column:span 2;grid-row:span 2}
+dialog{margin:auto;border:0;background:none;max-width:92vw;max-height:92svh}dialog img{max-height:90svh}dialog::backdrop{background:#000e}
+.price a{display:grid;grid-template-columns:1fr 1fr auto;gap:2rem;align-items:baseline;border-top:1px solid #1113;padding:2.4rem 0;transition:.4s}.price a:hover{padding-left:1.6rem}.price b{font:400 clamp(2.4rem,5vw,4.6rem) Instrument}.price span:last-child{font:italic 2.2rem Instrument}
+footer{padding:8rem clamp(1.2rem,5vw,5rem) 2rem;text-align:center;overflow:hidden}
+.mail{display:block;font:italic 400 clamp(1.7rem,6.6vw,7rem)/1.1 Instrument;overflow-wrap:anywhere;margin:2rem 0 4rem}
+.cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid #fff3;padding-top:2rem;text-align:left}
+@media(max-width:860px){.cols3{grid-template-columns:repeat(3,1fr)}.col_:nth-child(n+4){display:none}.slide{grid-template-columns:1fr;gap:1rem;align-content:center}.slide .ph{height:46svh}.about{grid-template-columns:1fr}.sheet{grid-template-columns:1fr 1fr}.price a{grid-template-columns:1fr auto}.price a span:nth-child(2){display:none}}
+</style>
+<nav class="nav"><a class="logo" href="#">Marta Grana</a><ul><li><a href="#serie">Serie</a></li><li><a href="#io">Chi sono</a></li><li><a href="#prezzi">Servizi</a></li></ul><a class="btn f" href="#" data-book="un servizio fotografico">Scrivimi</a></nav>
+<header class="hero"><div class="cols3" id="wall" aria-hidden="true"></div><h1 class="rv">La luce<i>giusta.</i></h1><p>Ritratti · matrimoni · marchi — Bologna</p></header>
+<section class="series" data-pin id="serie"><div class="stick">
+<article class="slide on" style="--bg:#14110f"><figure class="ph"><img src="assets/i/ritratto.webp" alt="Ritratto"></figure><div><small>Serie 01</small><h2>Ritratti<br><i>veri.</i></h2><p>Niente pose da catalogo. Si parla, si cammina, e a un certo punto ti dimentichi di me.</p></div></article>
+<article class="slide" style="--bg:#1c2420"><figure class="ph"><img src="assets/i/viso.webp" alt="Volto"></figure><div><small>Serie 02</small><h2>Da<br><i>vicino.</i></h2><p>Pelle, mani, dettagli. Per chi lavora con il corpo e vuole mostrarlo con rispetto.</p></div></article>
+<article class="slide" style="--bg:#2a1a14"><figure class="ph"><img src="assets/i/cucina.webp" alt="Mani in cucina"></figure><div><small>Serie 03</small><h2>Mani al<br><i>lavoro.</i></h2><p>Botteghe e cucine, fotografate mentre si fa. Per siti che non sembrano tutti uguali.</p></div></article>
+<article class="slide" style="--bg:#101a24"><figure class="ph"><img src="assets/i/uomo.webp" alt="Ritratto maschile"></figure><div><small>Serie 04</small><h2>Il tuo<br><i>profilo.</i></h2><p>La foto che metti quando vuoi che ti richiamino.</p></div></article>
+<div class="bar"><i></i></div></div></section>
+<section class="pad paper about" id="io"><figure class="polar rv"><img src="assets/i/fotografo-1.webp" alt="Marta con la macchina fotografica"><span>io, al lavoro</span></figure><div><h2 class="t rv">Ciao,<br><i>sono Marta.</i></h2><p class="words">Fotografo da dodici anni. Mi piace la luce di finestra, arrivo presto e non ti chiederò mai di dire cheese.</p></div></section>
+<section class="pad"><h2 class="t rv">Il provino.</h2><div class="sheet" id="sheet"></div><dialog id="big"><img alt="Foto ingrandita"></dialog></section>
+<section class="pad paper price" id="prezzi"><h2 class="t rv" style="margin-bottom:3rem">Quanto<br><i>costa.</i></h2>
+<a class="rv" href="#" data-book="ritratto"><b>Ritratto</b><span>Un’ora, 15 foto ritoccate, consegna in 5 giorni.</span><span>180 €</span></a>
+<a class="rv" href="#" data-book="attività"><b>La tua attività</b><span>Mezza giornata, foto pronte per sito e social.</span><span>390 €</span></a>
+<a class="rv" href="#" data-book="matrimonio"><b>Matrimonio</b><span>Dalla preparazione al taglio della torta.</span><span>da 1.600 €</span></a></section>
+<footer><p style="letter-spacing:.4em;text-transform:uppercase;font-size:.72rem">Raccontami cosa hai in mente</p><a class="mail" href="#" data-book="una email a Marta">ciao@martagrana.example</a><div class="cols"><span>Via del Pratello 15, Bologna</span><span>051 000000</span><span>Su appuntamento</span><span>Privacy</span></div></footer>
+<script src="assets/kit.js"></script><script>
+const I=['ritratto','colore','fotografo-2','viso','uomo','cucina','primi','villa-lago','glicine','hero','soggiorno-blu','fotografo-3','pietre','locale-piatto','sorriso'];
+const img=n=>`<img src="assets/i/${n}.webp" alt="" loading="eager">`;
+$('#wall').innerHTML=[0,1,2,3,4].map(c=>{const set=[0,1,2,3].map(k=>img(I[(c*3+k)%I.length])).join('');return`<div class="col_">${set}${set}</div>`}).join('');
+$('#sheet').innerHTML=['ritratto','colore','cucina','uomo','viso','glicine','hero','primi','fotografo-2','pietre'].map(n=>`<figure class="rv">${img(n)}</figure>`).join('');$$('#sheet figure').forEach(el=>{io.observe(el);el.onclick=()=>{$('#big img').src=el.firstElementChild.src;$('#big').showModal()}});$('#big').onclick=()=>$('#big').close();
+const S=$$('.slide'),ser=$('.series');addEventListener('scroll',()=>{const p=+ser.style.getPropertyValue('--p')||0,i=Math.min(3,Math.floor(p*4));S.forEach((s,n)=>s.classList.toggle('on',n===i))},{passive:true});
+</script></html>

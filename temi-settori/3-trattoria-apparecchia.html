@@ -1,0 +1,55 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Il Cucchiaio · Apparecchia la tua cena</title><link rel="stylesheet" href="assets/base.css">
+<style>
+body{font-family:Figtree;color:#2b1a12;background:#c8321f repeating-linear-gradient(0deg,#fff0 0 48px,#ffffff24 48px 96px);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(90deg,#fff0 0 48px,#ffffff24 48px 96px);pointer-events:none}
+main,header,section,footer{position:relative}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;color:#fff}header b{font:italic 700 2rem Fraunces}
+.head{text-align:center;color:#fff;padding:2rem 0 1rem}
+h1{font:italic 800 clamp(2.8rem,7vw,6rem)/.95 Fraunces;text-shadow:0 6px 0 #0003}
+.head p{font-size:1.25rem;margin-top:1rem}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:2rem;align-items:start;padding:1rem 0 4rem;overflow-x:clip}
+.table{aspect-ratio:1;width:min(100%,39rem);margin-inline:auto;border-radius:50%;background:radial-gradient(circle,#a86a3a,#74401f);position:relative;box-shadow:0 40px 80px #0007,inset 0 0 0 14px #5c3117}
+.plate{position:absolute;width:40%;aspect-ratio:1;border-radius:50%;background:#fbf6ec;padding:2.2%;box-shadow:0 14px 30px #0008;animation:drop .7s cubic-bezier(.2,1.5,.4,1) both}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.plate span{position:absolute;left:50%;bottom:-.6rem;translate:-50% 0;background:#fff;border-radius:99px;padding:.45rem .9rem;font-weight:800;font-size:.8rem;line-height:1;white-space:nowrap;box-shadow:0 4px 12px #0005}
+.p0{left:8%;top:12%}.p1{right:8%;top:12%}.p2{left:8%;bottom:12%}.p3{right:8%;bottom:12%}
+@keyframes drop{from{opacity:0;transform:scale(1.8) rotate(50deg)}}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fbe9d3;font:italic 600 1.8rem/1.2 Fraunces;padding:20%}
+.bill{background:#fffdf6;padding:1.4rem 1.2rem 2rem;font:500 .95rem/1.5 ui-monospace,Consolas,monospace;box-shadow:0 20px 40px #0005;clip-path:polygon(0 0,100% 0,100% 98%,95% 100%,90% 98%,85% 100%,80% 98%,75% 100%,70% 98%,65% 100%,60% 98%,55% 100%,50% 98%,45% 100%,40% 98%,35% 100%,30% 98%,25% 100%,20% 98%,15% 100%,10% 98%,5% 100%,0 98%);position:sticky;top:1rem}
+.bill h2{font:italic 700 1.6rem Fraunces;text-align:center;margin-bottom:.6rem}
+.bill li{display:flex;justify-content:space-between;gap:1rem;list-style:none;border-bottom:1px dashed #0003;padding:.35rem 0}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.3rem;margin:.9rem 0}
+.people{display:flex;align-items:center;justify-content:space-between;margin:.6rem 0}.people button{width:2.2rem;height:2.2rem;border:2px solid;border-radius:50%;line-height:1}
+.bill .btn{width:100%;background:#c8321f;border-color:#c8321f;color:#fff;font-family:Figtree}
+.courses{background:#fbf2e1;border-radius:2rem;padding:2rem;margin-bottom:5rem}
+.courses h2{font:italic 700 2.2rem Fraunces;margin:1rem 0 .8rem}
+.row{display:flex;flex-wrap:wrap;gap:.7rem}
+.row button{border:2px solid #2b1a1233;border-radius:1rem;padding:.8rem 1rem;text-align:left;line-height:1.25;transition:.2s}
+.row button:hover{translate:0 -4px;rotate:-1deg;border-color:#c8321f}.row button[aria-pressed=true]{background:#c8321f;border-color:#c8321f;color:#fff}
+.row b{display:block;font-size:1.05rem}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}header .btn{padding:0 1rem;font-size:.85rem;white-space:nowrap}header b{font-size:1.4rem}.bill{position:static}.plate{width:43%}.p0,.p2{left:3%}.p1,.p3{right:3%}.plate span{font-size:.65rem}}
+</style>
+<header class="wrap"><b>Il Cucchiaio</b><a class="btn" href="#" data-book="un tavolo">Prenota un tavolo</a></header>
+<main class="wrap">
+<div class="head"><h1>Siediti.<br>La tavola è tua.</h1><p>Scegli i piatti qui sotto e guarda la cena comparire. Il conto si scrive da solo.</p></div>
+<div class="stage"><div class="table" id="table"></div>
+<aside class="bill"><h2>Il conto, subito</h2><ul id="lines"></ul><div class="people"><span>Coperti</span><span><button id="less" aria-label="Uno in meno">−</button> <b id="n" style="padding:0 .7rem">2</b> <button id="more" aria-label="Uno in più">+</button></span></div><div class="tot"><span>Totale</span><span id="tot">0 €</span></div><a class="btn" href="#" id="go" data-book="un tavolo per 2">Tienimi il tavolo</a></aside></div>
+<section class="courses" id="menu"></section>
+</main>
+<script src="assets/base.js"></script>
+<script>
+const menu={'Per cominciare':[['Salumi e gnocco fritto',12,'antipasti'],['Cucina di stagione',9,'cucina']],'Primi':[['Tortelli della casa',13,'primi'],['Tagliatelle al ragù',12,'locale-tagliatelle']],'Secondi':[['Stracotto al vino',17,'secondi'],['Il piatto del giorno',15,'locale-piatto']],'Per finire':[['Tiramisù in teglia',7,'dolci'],['Calice e formaggi',9,'tavola']]};
+const pick=[null,null,null,null];let n=2;
+$('#menu').innerHTML=Object.entries(menu).map(([c,list],i)=>`<h2>${c}</h2><div class="row">${list.map(([d,p],j)=>`<button aria-pressed="false" data-i="${i}" data-j="${j}"><b>${d}</b>${p} € a persona</button>`).join('')}</div>`).join('');
+const lists=Object.values(menu);
+function draw(changed){
+ lists.forEach((l,i)=>{let el=$('.p'+i);const v=pick[i];if(v===null){el?.remove();return}if(changed!==i&&el)return;el?.remove();const [d,,img]=l[v];$('#table').insertAdjacentHTML('beforeend',`<figure class="plate p${i}"><img src="assets/i/${img}.webp" alt="${d}"><span>${d}</span></figure>`)});
+ let e=$('.empty');if(pick.every(v=>v===null)){if(!e)$('#table').insertAdjacentHTML('beforeend','<p class="empty">La tavola ti aspetta</p>')}else e?.remove();
+ const chosen=pick.map((v,i)=>v===null?null:lists[i][v]).filter(Boolean);
+ $('#lines').innerHTML=chosen.map(([d,p])=>`<li><span>${n}× ${d}</span><span>${p*n}€</span></li>`).join('')+`<li><span>${n}× coperto e pane</span><span>${2*n}€</span></li>`;
+ $('#tot').textContent=(chosen.reduce((s,c)=>s+c[1],0)+2)*n+' €';$('#n').textContent=n;$('#go').dataset.book=`un tavolo per ${n}`+(chosen.length?' con '+chosen.map(c=>c[0]).join(', '):'');
+ $$('#menu button').forEach(b=>b.setAttribute('aria-pressed',pick[b.dataset.i]===+b.dataset.j))}
+$$('#menu button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j;pick[i]=pick[i]===j?null:j;draw(i)});
+$('#less').onclick=()=>{n=Math.max(1,n-1);draw()};$('#more').onclick=()=>{n=Math.min(12,n+1);draw()};
+pick[1]=0;draw(1);
+</script></html>

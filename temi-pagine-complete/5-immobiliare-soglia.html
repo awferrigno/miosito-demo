@@ -1,0 +1,46 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soglia · Case scelte</title><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--k:#121614;--s:#e8e2d6;--o:#c9a26b;--navbg:#e8e2d6e8;--navink:#121614}
+body{background:var(--s);color:var(--k);font-family:Jost;font-weight:300}
+.nav{color:#fff}.logo{font:400 1.5rem Jost;letter-spacing:.6em}
+.btn{font-weight:400;text-transform:uppercase;letter-spacing:.18em;font-size:.74rem}.btn.f{background:var(--k);border-color:var(--k);color:var(--s)}
+.hero{height:210vh}.hero .stick{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .n{scale:calc(1 + var(--p)*.35);transform-origin:52% 62%}
+.hero .d{clip-path:circle(calc(max(0,var(--p) - .3)*180%) at 52% 62%)}
+.hero .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 40%,#000a)}
+h1{position:absolute;z-index:2;left:clamp(1.2rem,5vw,5rem);bottom:14svh;font:200 clamp(3.4rem,10vw,10rem)/.9 Jost;letter-spacing:-.04em;opacity:calc(1 - var(--p)*3);translate:0 calc(var(--p)*-160px)}
+h1 i{font-family:Fraunces;font-weight:300}
+.second{position:absolute;z-index:2;inset:auto clamp(1.2rem,5vw,5rem) 12svh;text-align:right;font:200 clamp(2.6rem,7vw,7rem)/1 Jost;opacity:calc((var(--p) - .6)*4)}
+.hint{position:absolute;z-index:2;left:50%;translate:-50% 0;bottom:2rem;letter-spacing:.4em;font-size:.7rem;text-transform:uppercase;opacity:calc(1 - var(--p)*5)}
+h2{font:200 clamp(3rem,7vw,7rem)/.95 Jost;letter-spacing:-.04em}h2 i{font-family:Fraunces;font-weight:300;color:#8a6a3c}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:4rem}
+.props{display:grid;grid-template-columns:repeat(12,1fr);gap:5rem 2rem}
+.p{grid-column:span 7}.p:nth-child(even){grid-column:8/-1;margin-top:9rem}.p:nth-child(3){grid-column:2/span 6}.p:nth-child(4){grid-column:8/-1;margin-top:14rem}
+.p .ph{aspect-ratio:4/3}.p:nth-child(even) .ph{aspect-ratio:3/4}.p img{transition:scale 1.4s cubic-bezier(.2,.7,.2,1)}.p:hover img{scale:1.07}
+.p h3{font:300 2.2rem Fraunces;margin-top:1.2rem}.p .m{display:flex;justify-content:space-between;border-top:1px solid #12161440;margin-top:.8rem;padding-top:.8rem;gap:1rem;flex-wrap:wrap}
+.tour{background:var(--k);color:var(--s)}.tour h2 i{color:var(--o)}
+.rooms{display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;margin-top:4rem;align-items:center}
+.rooms button{display:block;width:100%;text-align:left;font:200 clamp(2rem,4vw,3.6rem) Jost;padding:1rem 0;border-bottom:1px solid #e8e2d622;opacity:.35;transition:.4s}.rooms button[aria-pressed=true]{opacity:1;padding-left:1.4rem;color:var(--o)}
+.view{aspect-ratio:4/3;position:relative;overflow:hidden}.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);transition:clip-path 1s cubic-bezier(.7,0,.2,1),scale 1.6s;scale:1.15}.view img.on{clip-path:inset(0);scale:1}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:5rem}.how div{border-top:1px solid var(--k);padding-top:1.5rem}.how b{font:300 4.5rem/1 Fraunces;color:#8a6a3c;display:block;margin-bottom:1rem}.how h3{font-weight:400;font-size:1.5rem;margin-bottom:.5rem}
+footer{position:relative;min-height:90svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;padding:6rem clamp(1.2rem,5vw,5rem) 2rem}
+footer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45)}footer>*:not(img){position:relative}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;border-top:1px solid #fff5;margin-top:5rem;padding-top:2rem}
+@media(max-width:860px){.p,.p:nth-child(n){grid-column:1/-1;margin:0}.rooms,.how{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}}
+</style>
+<nav class="nav"><a class="logo" href="#">SOGLIA</a><ul><li><a href="#case">Case</a></li><li><a href="#dentro">Dentro</a></li><li><a href="#vendere">Vendere</a></li></ul><a class="btn" href="#" data-book="valutazione della tua casa">Valuta casa</a></nav>
+<header class="hero" data-pin><div class="stick"><img class="n" src="assets/i/casa-legno.webp" alt="Casa moderna di giorno"><img class="d n" src="assets/i/casa-giardino.webp" alt="Casa con le luci accese la sera"><h1>Case che<br>si fanno <i>ricordare.</i></h1><p class="second">La sera,<br>sei già a casa.</p><p class="hint">Scorri</p></div></header>
+<section class="pad" id="case"><div class="head rv"><h2>Poche,<br><i>scelte bene.</i></h2><p style="max-width:34ch">Verona, Valpolicella e Lago di Garda. Ogni casa l’abbiamo vista di persona, più di una volta.</p></div><div class="props">
+<article class="p rv"><figure class="ph"><img src="assets/i/villa-lago.webp" alt="Villa sul lago"></figure><h3>Villa dei Cipressi</h3><div class="m"><span>Bardolino · 260 m² · piscina</span><b>760.000 €</b></div></article>
+<article class="p rv"><figure class="ph"><img src="assets/i/palazzina.webp" alt="Attico"></figure><h3>Attico Liberty</h3><div class="m"><span>Borgo Trento · 105 m²</span><b>310.000 €</b></div></article>
+<article class="p rv"><figure class="ph"><img src="assets/i/casa-bianca.webp" alt="Casa bianca"></figure><h3>Casa Bianca</h3><div class="m"><span>Negrar · 140 m² · giardino</span><b>385.000 €</b></div></article>
+<article class="p rv"><figure class="ph"><img src="assets/i/villa-vetro.webp" alt="Villa di vetro"></figure><h3>La Vetrata</h3><div class="m"><span>Lazise · 210 m²</span><b>690.000 €</b></div></article>
+</div></section>
+<section class="pad tour" id="dentro"><h2 class="rv">Entra pure.<br><i>Guarda con calma.</i></h2><div class="rooms"><div id="btns"><button aria-pressed="true">Il soggiorno</button><button aria-pressed="false">La cucina</button><button aria-pressed="false">La camera</button><button aria-pressed="false">L’angolo tuo</button></div><div class="view" id="view"><img class="on" src="assets/i/soggiorno-legno.webp" alt="Soggiorno"><img src="assets/i/cucina-isola.webp" alt="Cucina"><img src="assets/i/camera-luminosa.webp" alt="Camera"><img src="assets/i/soggiorno-design.webp" alt="Angolo lettura"></div></div></section>
+<section class="pad" id="vendere"><h2 class="rv">Vendi?<br><i>Facciamo così.</i></h2><div class="how"><div class="rv"><b>1</b><h3>Veniamo a vederla</h3>Un’ora insieme. Il valore te lo diamo con i confronti della zona, per iscritto.</div><div class="rv" style="--d:.12s"><b>2</b><h3>La raccontiamo</h3>Foto, planimetria e un testo che dice anche i difetti: arrivano solo persone interessate.</div><div class="rv" style="--d:.24s"><b>3</b><h3>Fino al rogito</h3>Visite, proposta, banca e notaio. Un solo referente, dall’inizio alla fine.</div></div></section>
+<footer><img src="assets/i/villa-moderna.webp" alt=""><h2 class="rv" style="color:#fff">La prossima<br>soglia è la tua.</h2><p style="margin-top:2.5rem"><a class="btn" href="#" data-book="un incontro in agenzia">Parliamone davanti a un caffè</a></p><div class="cols"><div>SOGLIA<br>Corso Porta Nuova 40, Verona</div><div>Lun–Ven 9–19<br>Sabato su appuntamento</div><div>045 000 0000<br>case@soglia.example</div><div>Privacy<br>Note legali</div></div></footer>
+<script src="assets/kit.js"></script><script>
+const B=$$('#btns button'),V=$$('#view img');let cur=0;const go=i=>{cur=i;B.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));V.forEach((v,n)=>v.classList.toggle('on',n===i))};
+B.forEach((b,i)=>b.onclick=b.onpointerenter=()=>go(i));
+</script></html>

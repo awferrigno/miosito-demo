@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ninfea · Acqua</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--deep:#06261f;--leaf:#0f4a3b;--mist:#e8f1ea;--petal:#ffc9b5;--k:#06261f}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--deep);color:var(--mist);scroll-behavior:smooth}
+body{font:300 18px/1.6 Jost,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:200;line-height:1;letter-spacing:-.035em;font-variation-settings:'opsz' 144,'SOFT' 100}
+em{font-style:italic;color:var(--petal)}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+nav{position:fixed;z-index:9;top:18px;left:50%;translate:-50% 0;display:flex;gap:26px;align-items:center;padding:8px 8px 8px 26px;border-radius:99px;background:#ffffff14;backdrop-filter:blur(18px) saturate(1.5);border:1px solid #ffffff30;white-space:nowrap}
+nav b{font:italic 300 24px Fraunces}
+.btn{display:inline-block;padding:13px 28px;border-radius:99px;background:var(--petal);color:var(--k);font-weight:500;transition:transform .35s cubic-bezier(.3,1.8,.4,1)}.btn:hover{transform:scale(1.07)}
+.hero{min-height:100vh;display:grid;place-content:center;text-align:center;padding:120px 5vw 60px;gap:34px;justify-items:center}
+h1{font-size:clamp(62px,12vw,210px);text-shadow:0 10px 60px #0006}
+.hero p{max-width:44ch}
+.drops{display:flex;justify-content:center;gap:3vw;align-items:center;padding:4vh 4vw 14vh}
+.drop{width:28vw;aspect-ratio:3/4;overflow:hidden;animation:morph 11s ease-in-out infinite;box-shadow:0 40px 90px #0008}
+.drop img{width:100%;height:100%;object-fit:cover}.drop:nth-child(2){width:34vw;animation-delay:-4s}.drop:nth-child(3){animation-delay:-7s}
+@keyframes morph{0%,100%{border-radius:46% 54% 42% 58%/55% 45% 55% 45%}33%{border-radius:58% 42% 56% 44%/42% 56% 44% 58%}66%{border-radius:40% 60% 50% 50%/60% 42% 58% 40%}}
+h2{font-size:clamp(48px,7vw,120px);text-align:center;padding:10vh 5vw 6vh}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 4vw 34px}
+.tabs button{font:400 16px Jost;color:inherit;background:#ffffff12;border:1px solid #ffffff33;border-radius:99px;padding:12px 24px;cursor:pointer;backdrop-filter:blur(10px);transition:.3s}
+.tabs button[aria-selected=true]{background:var(--mist);color:var(--k)}
+.sheet{width:min(1180px,92vw);margin:auto;display:grid;grid-template-columns:2fr 3fr;gap:28px;padding:18px;border-radius:46px;background:#06261f8c;backdrop-filter:blur(28px) saturate(1.4);border:1px solid #ffffff2a}
+.sheet figure{border-radius:32px;overflow:hidden;min-height:480px;position:relative}.sheet figure img{position:absolute;width:100%;height:100%;object-fit:cover;animation:in .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:scale(1.15);filter:blur(12px)}}
+.sheet>div{padding:22px 18px}.sheet>div>p{opacity:.75;margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr auto;padding:15px 20px;border-radius:22px;transition:background .3s,color .3s;animation:in .7s both}
+.row:hover{background:var(--petal);color:var(--k)}.row span{font:300 26px/1.2 Fraunces}.row b{font:300 30px Fraunces;grid-row:span 2;align-self:center}.row small{opacity:.65}
+.team{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;padding:0 4vw}
+.p{width:270px;height:270px;border-radius:50%;display:grid;place-content:center;text-align:center;padding:30px;background:radial-gradient(circle at 30% 25%,#ffffff45,#ffffff0d 55%);border:1px solid #ffffff40;backdrop-filter:blur(8px);animation:float 7s ease-in-out infinite}
+.p:nth-child(even){animation-delay:-3.5s;margin-top:50px}@keyframes float{50%{translate:0 -18px}}
+.p h3{font-size:30px;margin-bottom:8px}.p small{line-height:1.4;display:block}
+.end{text-align:center;padding:6vh 5vw 8vh}.info{margin-top:10vh;opacity:.7;font-size:15px}
+[data-r]{opacity:0;translate:0 60px;filter:blur(10px);transition:1.1s}[data-r].in{opacity:1;translate:0;filter:none}
+@media(max-width:820px){nav a.l{display:none}.drops{flex-direction:column}.drop,.drop:nth-child(2){width:80vw}.sheet{grid-template-columns:1fr;border-radius:32px}.sheet figure{min-height:300px}}
+@media(prefers-reduced-motion:reduce){.drop,.p{animation:none}[data-r]{opacity:1;translate:0;filter:none}}
+</style></head><body>
+<canvas id="water" aria-hidden="true"></canvas>
+<nav><b>Ninfea</b><a class="l" href="#trattamenti">Trattamenti</a><a class="l" href="#persone">Persone</a><a class="btn" href="https://centroestetico.farnesestudio.it/">Prenota</a></nav>
+<header class="hero"><h1>Lascia tutto<br><em>a galla.</em></h1><p>Centro estetico a Bologna. Entri con la giornata addosso, esci dopo un’ora che è stata solo tua. Muovi il mouse: l’acqua risponde.</p><a class="btn" href="#trattamenti">Immergiti</a></header>
+<div class="drops"><div class="drop" data-r><img src="assets/viso.webp" alt="Trattamento viso"></div><div class="drop" data-r><img src="assets/hero.webp" alt="Massaggio al viso"></div><div class="drop" data-r><img src="assets/pietre.webp" alt="Massaggio con pietre calde"></div></div>
+<h2 id="trattamenti">Cosa ti <em>scioglie</em> oggi?</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="sheet" id="sheet"></section>
+<h2 id="persone">Chi ti <em>accoglie</em></h2>
+<div class="team" id="team"></div>
+<section class="end"><h2>Il tuo posto<br><em>è libero giovedì?</em></h2><a class="btn" href="https://centroestetico.farnesestudio.it/">Guarda gli orari</a><p class="info" id="info"></p></section>
+<script src="assets/data.js"></script>
+<script>
+const D=NINFEA;
+$('#tabs').innerHTML=D.cats.map((c,i)=>`<button role="tab" data-i="${i}">${c.name}</button>`).join('');
+function show(i){const c=D.cats[i];$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j==i));
+$('#sheet').innerHTML=`<figure><img src="${c.img}" alt="${c.name}"></figure><div><p>${c.phrase}</p>${c.items.map((t,k)=>`<a class="row" style="animation-delay:${k*70}ms" href="${D.book}"><span>${t.n}</span><b>${t.p} €</b><small>${dur(t.m)}</small></a>`).join('')}</div>`}
+$$('#tabs button').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(1);
+$('#team').innerHTML=D.team.map(p=>`<div class="p"><h3>${p.n.split(' ')[0]}</h3><small>${p.r}</small></div>`).join('');
+$('#info').innerHTML=`${D.addr} · ${D.tel}<br>${D.hours.map(h=>h.join(' ')).join(' · ')}<br>Sito dimostrativo, nomi di fantasia`;
+reveal();
+/* Acqua: onde e caustiche calcolate sulla scheda grafica, con increspature dove passa il puntatore. */
+const cv=$('#water'),gl=cv.getContext('webgl');
+if(gl){
+const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s};
+const pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 r;uniform float t,s;uniform vec3 d[12];
+float caustic(vec2 p){vec2 i=p;float c=1.;for(int n=1;n<5;n++){float k=t*.35*(1.-3.5/float(n+1));i=p+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1./length(vec2(p.x/(sin(i.x+k)/.005),p.y/(cos(i.y+k)/.005)));}c=1.17-pow(c/4.,1.4);return pow(abs(c),8.);}
+void main(){vec2 uv=gl_FragCoord.xy/r.y;float w=0.;
+for(int j=0;j<12;j++){float age=t-d[j].z;if(age>0.&&age<3.){float l=distance(uv,d[j].xy);w+=sin(l*55.-age*11.)*exp(-l*6.)*exp(-age*1.6)*smoothstep(age*.55+.03,age*.55-.08,l);}}
+vec2 p=mod((uv+vec2(0.,s)+w*.045)*4.2,6.28318)-250.;float c=caustic(p);
+vec3 col=mix(vec3(.022,.135,.113),vec3(.07,.34,.27),smoothstep(0.,1.,gl_FragCoord.y/r.y));
+col+=vec3(.55,.9,.72)*c*.42+vec3(1.,.82,.72)*max(w,0.)*.35;
+gl_FragColor=vec4(col,1.);}`));
+gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n),ur=U('r'),ut=U('t'),us=U('s'),ud=U('d'),drops=new Float32Array(36).fill(-9);
+let head=0,last=0;const now=()=>performance.now()/1000;
+const splash=(x,y)=>{drops.set([x/innerHeight,(innerHeight-y)/innerHeight,now()],head*3);head=(head+1)%12};
+addEventListener('pointermove',e=>{if(now()-last>.11){last=now();splash(e.clientX,e.clientY)}});addEventListener('pointerdown',e=>splash(e.clientX,e.clientY));
+setInterval(()=>{if(now()-last>2)splash(Math.random()*innerWidth,Math.random()*innerHeight)},1400);
+const size=()=>{const k=Math.min(devicePixelRatio,1.5)*.75;cv.width=innerWidth*k;cv.height=innerHeight*k;gl.viewport(0,0,cv.width,cv.height)};addEventListener('resize',size);size();
+(function draw(){gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,still?3:now());gl.uniform1f(us,-scrollY/innerHeight*.25);gl.uniform3fv(ud,drops);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(draw)})();
+}
+</script></body></html>

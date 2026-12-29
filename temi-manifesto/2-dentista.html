@@ -1,0 +1,27 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Molare · Studio dentistico</title><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/m.css">
+<style>:root{--bg:#fdf6f0;--k:#12251f;--pink:#ff8fb1;--green:#0f7a5a;--sun:#ffd23f;--sky:#9ddcff}
+.hero{background:var(--pink);text-align:center;padding:4vh 2vw 0;overflow:hidden}.hero h1{font-size:clamp(90px,min(19vw,32vh),360px)}
+.porthole img{object-position:50% 70%}.porthole{width:min(560px,82vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--k);overflow:hidden;margin:8px auto -14vh;position:relative;background:var(--sun)}
+.below{background:var(--green);color:var(--bg);text-align:center;padding:20vh 4vw 8vh;border-block:3px solid var(--k)}.below p{font-size:24px;max-width:34ch;margin:0 auto 28px}.below .btn{background:var(--sun);color:var(--k)}
+.fear{display:grid;grid-template-columns:repeat(3,1fr)}.fear>div{padding:6vh 3vw;border-right:3px solid var(--k);background:var(--t);min-height:340px}.fear h3{margin-bottom:18px}
+.cure{display:grid;grid-template-columns:2fr 3fr 1fr auto;gap:20px;align-items:center;padding:26px 4vw;border-top:3px solid var(--k);transition:.2s}.cure:hover{background:var(--sun)}.cure b{font-size:44px;font-stretch:75%}
+.two{display:grid;grid-template-columns:1fr 1fr}.two figure{min-height:70vh;border-left:3px solid var(--k)}
+@media(max-width:860px){.fear{grid-template-columns:1fr}.cure{grid-template-columns:1fr auto}.cure span{grid-column:1/-1}.two figure{min-height:46vh;border:0}}</style></head><body>
+<nav><b>Molare</b><div class="menu"><a href="#casa">Studio</a><a href="#cure">Cure e prezzi</a><a href="#piccoli">Bambini</a><a href="#dove">Dove</a></div><button class="btn" data-book="">Prenota</button></nav>
+<main>
+<section data-page="casa">
+ <div class="hero"><h1>Sorridi.</h1><div class="porthole"><img class="cover" src="assets/i/sorriso.webp" alt="Un sorriso"></div></div>
+ <div class="below"><p>Il dentista che ti dice cosa fa, quanto dura e quanto costa prima di cominciare.</p><button class="btn" data-book="Prima visita">Prima visita, 0 €</button></div>
+ <div class="strip" style="background:var(--sky)" data-t="Igiene ✺ Impianti ✺ Allineatori ✺ Sbiancamento ✺ Urgenze in giornata"></div>
+ <div class="fear split"><div style="--t:var(--bg)"><h3>Hai paura?</h3><p>Alza la mano e ci fermiamo. Sempre. Alla prima visita non si tocca nessun trapano.</p></div><div style="--t:var(--sun)"><h3>Hai fretta?</h3><p>Un posto per le urgenze resta libero ogni giorno fino alle 11.</p></div><div style="--t:var(--sky)"><h3>Temi il conto?</h3><p>Preventivo scritto, rate senza interessi, nessuna voce aggiunta dopo.</p></div></div>
+</section>
+<section data-page="cure"><div class="pad"><h2>Quanto<br>costa.</h2></div><div id="c"></div></section>
+<section data-page="piccoli"><div class="two split"><div class="pad" style="background:var(--sun)"><h2>Denti<br>piccoli.</h2><p style="font-size:23px;max-width:30ch;margin:28px 0">La prima volta si sale sulla poltrona, si conta fino a venti e si torna a casa con un adesivo.</p><button class="btn" data-book="Visita bambino">Prenota per tuo figlio</button></div><figure><img class="cover" src="assets/i/bambini.webp" alt="Bambini che sorridono"></figure></div></section>
+<section data-page="dove"><div class="two split"><div class="pad"><h2>Siamo<br>qui.</h2><p style="font-size:24px;margin:28px 0">Borgo Regale 8, Parma<br>Lun–Ven 9–19:30</p><div class="row"><button class="btn" data-demo="la telefonata">Chiama</button><button class="btn alt" data-demo="la chat WhatsApp">WhatsApp</button></div></div><div data-map="Molare|Borgo Regale 8" style="border-left:3px solid var(--k)"></div></div></section>
+</main>
+<footer class="foot"><div><h3>Molare</h3>Borgo Regale 8, Parma</div><div>Direttore sanitario: dott. Luca Ferri<br>Sito dimostrativo</div></footer>
+<script src="assets/m.js"></script><script>
+const C=[['Prima visita','Controllo, foto, piano di cura','30 min','0 €'],['Igiene','Ablazione e lucidatura','45 min','75 €'],['Otturazione','In composito, del colore del dente','40 min','110 €'],['Sbiancamento','Alla poltrona','60 min','250 €'],['Impianto','Vite e corona, a fasi','su piano','da 1.400 €'],['Allineatori','Trasparenti, controlli inclusi','12–18 mesi','da 2.200 €'],['Visita bambino','Fino a 12 anni','20 min','0 €']];
+window.BOOK={title:'Prenota',what:'Per cosa',items:C.map(c=>c[0]),times:['09:00','10:30','12:00','16:00','18:30'],closed:[0,6]};
+$('#c').innerHTML=C.map(c=>`<div class="cure"><h3>${c[0]}</h3><span>${c[1]} · ${c[2]}</span><b>${c[3]}</b><button class="btn" data-book="${c[0]}">Prenota</button></div>`).join('');
+</script></body></html>

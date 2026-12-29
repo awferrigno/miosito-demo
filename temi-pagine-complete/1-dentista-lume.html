@@ -1,0 +1,54 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lume · Studio dentistico</title><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--ink:#10262b;--navbg:#f4f1eacc;--navink:#10262b}
+body{background:#f4f1ea;color:var(--ink);font-family:Manrope}
+.logo{font:italic 400 2.1rem/1 Instrument}
+.btn.f{background:var(--ink);border-color:var(--ink);color:#f4f1ea}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:8rem 1.2rem 4rem;overflow:hidden}
+.hero>div{position:relative}
+h1{font:400 clamp(4rem,13.5vw,13rem)/.84 Instrument;letter-spacing:-.035em}
+h1 i{display:block}
+.hero p{max-width:40ch;margin:2rem auto;font-size:1.15rem}
+.grow{height:240vh}
+.grow .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.grow .pic{position:absolute;inset:0;clip-path:inset(calc(22% * (1 - min(1,var(--p)*1.7))) calc(30% * (1 - min(1,var(--p)*1.7))) round calc(20rem * (1 - min(1,var(--p)*1.7))))}
+.grow .pic img{width:100%;height:100%;object-fit:cover;scale:calc(1.25 - var(--p)*.25)}
+.grow .pic::after{content:"";position:absolute;inset:0;background:#0a1c2066;opacity:var(--p)}
+.grow h2{position:relative;color:#fff;font:400 clamp(2.8rem,7vw,7rem)/.95 Instrument;text-align:center;max-width:14ch;opacity:calc((var(--p) - .5)*3.5);translate:0 calc((1 - var(--p))*80px)}
+.mani .words{font:400 clamp(2.2rem,5vw,4.8rem)/1.12 Instrument;max-width:22ch;margin-inline:auto}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:70rem;margin:5rem auto 0;border-top:1px solid #10262b33;padding-top:2rem}
+.nums b{display:block;font:400 clamp(3rem,6vw,5.5rem)/1 Instrument}
+h2.t{font:400 clamp(3rem,7vw,6.5rem)/.95 Instrument;margin-bottom:3rem}
+.stack{display:grid;gap:2rem}
+.card{position:sticky;top:calc(6rem + var(--i)*1.6rem);display:grid;grid-template-columns:1fr 1fr;min-height:30rem;border-radius:2.5rem;overflow:hidden;background:var(--c);color:var(--k,#10262b);box-shadow:0 -20px 60px #0000001f}
+.card div{padding:clamp(1.6rem,4vw,4rem);display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.card h3{font:400 clamp(2.4rem,4.5vw,4.2rem)/1 Instrument}
+.card small{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.7rem}
+.card ul{list-style:none}.card li{display:flex;justify-content:space-between;border-top:1px solid currentColor;padding:.8rem 0;gap:1rem}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:start}
+.team figure:nth-child(2){margin-top:6rem}
+.team .ph{aspect-ratio:3/4;border-radius:99rem 99rem 1rem 1rem}
+.team figcaption{font:400 2rem Instrument;margin-top:1rem}.team figcaption small{display:block;font:500 .9rem Manrope;opacity:.65}
+footer{background:var(--ink);color:#e9efe9;padding:6rem clamp(1.2rem,6vw,6rem) 2rem;overflow:hidden}
+footer .cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:2rem}
+footer h2{font:400 clamp(2.8rem,6vw,5.5rem)/1 Instrument;max-width:13ch}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin:5rem 0 2rem;font-size:.92rem}.cols b{display:block;margin-bottom:.6rem;opacity:.55;text-transform:uppercase;letter-spacing:.16em;font-size:.7rem}
+.giant{font:italic 400 clamp(8rem,34vw,32rem)/.7 Instrument;text-align:center;color:#ffffff14;margin-top:3rem}
+@media(max-width:860px){.card{grid-template-columns:1fr;position:relative;top:0}.card .ph{height:16rem}.team{grid-template-columns:1fr}.team figure:nth-child(2){margin:0}.cols{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr}}
+</style>
+<nav class="nav"><a class="logo" href="#">Lume</a><ul><li><a href="#studio">Lo studio</a></li><li><a href="#cure">Cure</a></li><li><a href="#persone">Persone</a></li></ul><a class="btn f" href="#" data-book="prima visita">Prenota</a></nav>
+<header class="hero"><canvas class="fx" id="bg"></canvas><div><h1 class="rv">Sorridi<i>senza pensarci.</i></h1><p class="rv" style="--d:.15s">Uno studio dentistico dove ti spiegano tutto prima di toccarti, e il preventivo è scritto.</p><a class="btn f rv" style="--d:.3s" href="#" data-book="prima visita">Prima visita, 45 minuti</a></div></header>
+<section class="grow" data-pin id="studio"><div class="stick"><div class="pic"><img src="assets/i/sorriso.webp" alt="Un sorriso"></div><h2>La paura resta in sala d’attesa.</h2></div></section>
+<section class="pad mani" style="text-align:center"><p class="words">Lavoriamo con calma, una persona alla volta. Ti diciamo cosa serve, cosa può aspettare e cosa non serve affatto. Se vuoi fermarti, alzi la mano.</p><div class="nums rv"><div><b>45′</b>la prima visita, senza fretta</div><div><b>0 €</b>il preventivo, scritto e chiaro</div><div><b>24h</b>per le urgenze, sabato compreso</div></div></section>
+<section class="pad" id="cure"><h2 class="t rv">Cosa facciamo.</h2><div class="stack">
+<article class="card" style="--i:0;--c:#cfe3dc"><div><small>Prevenzione</small><h3>Igiene che non graffia</h3><ul><li><span>Igiene e controllo</span><b>80 €</b></li><li><span>Sbiancamento in studio</span><b>260 €</b></li></ul></div><figure class="ph"><img src="assets/i/sala.webp" alt="La sala operativa"></figure></article>
+<article class="card" style="--i:1;--c:#f1d9c4"><div><small>Allineamento</small><h3>Mascherine quasi invisibili</h3><ul><li><span>Studio del caso in 3D</span><b>gratuito</b></li><li><span>Percorso completo</span><b>da 1.900 €</b></li></ul></div><figure class="ph"><img src="assets/i/dott-bianchi.webp" alt="Visita con ingrandimenti"></figure></article>
+<article class="card" style="--i:2;--c:#10262b;--k:#f4f1ea"><div><small>Impianti</small><h3>Un dente nuovo, fatto per restare</h3><ul><li><span>Impianto e corona</span><b>da 1.400 €</b></li><li><span>Rate senza interessi</span><b>fino a 24</b></li></ul></div><figure class="ph"><img src="assets/i/ambulatorio.webp" alt="Ambulatorio"></figure></article>
+</div></section>
+<section class="pad" id="persone"><h2 class="t rv">Chi ti cura.</h2><div class="team">
+<figure class="rv"><div class="ph"><img src="assets/i/dott-ferraresi.webp" alt="Dott. Ferraresi"></div><figcaption>Dott. Ferraresi<small>Direttore sanitario · implantologia</small></figcaption></figure>
+<figure class="rv" style="--d:.12s"><div class="ph"><img src="assets/i/dott-montani.webp" alt="Dott.ssa Montani"></div><figcaption>Dott.ssa Montani<small>Ortodonzia</small></figcaption></figure>
+<figure class="rv" style="--d:.24s"><div class="ph"><img src="assets/i/dott-bianchi.webp" alt="Dott.ssa Bianchi"></div><figcaption>Dott.ssa Bianchi<small>Conservativa e bambini</small></figcaption></figure>
+</div></section>
+<footer><div class="cta"><h2>La prossima visita può essere quella tranquilla.</h2><a class="btn" href="#" data-book="prima visita">Scegli il giorno</a></div><div class="cols"><div><b>Dove</b>Via dei Platani 12<br>Verona</div><div><b>Orari</b>Lun–Ven 9–19:30<br>Sabato 9–13</div><div><b>Contatti</b>045 000 0000<br>ciao@studiolume.example</div><div><b>Informazioni</b>Privacy<br>Direttore sanitario: dott. Ferraresi</div></div><div class="giant">Lume</div></footer>
+<script src="assets/kit.js"></script><script>shader($('#bg'),['#f4f1ea','#bfe0d6','#f6cdb4'],'aurora',1.3)</script></html>

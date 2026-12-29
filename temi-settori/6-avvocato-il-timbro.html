@@ -1,0 +1,47 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio Rinaldi · Che cosa ti è arrivato?</title><link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#f1ebdc;color:#14130f;font-family:Jost}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;border-bottom:3px double}header b{font:600 1.3rem Bodoni;text-transform:uppercase;letter-spacing:.16em}
+h1{font:500 clamp(3rem,8.4vw,8rem)/.95 Bodoni;letter-spacing:-.025em;padding:4rem 0 2rem}
+h1 i{color:#c21807}
+.cases{border-top:1px solid #14130f40}
+.cases button{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;text-align:left;border-bottom:1px solid #14130f40;padding:1rem 0;font:italic 500 clamp(1.7rem,4.4vw,3.8rem)/1.15 Bodoni;transition:padding .35s,background .35s,color .35s}
+.cases button span{font:600 .75rem Jost;text-transform:uppercase;letter-spacing:.2em;font-style:normal;white-space:nowrap}
+.cases button:hover,.cases [aria-pressed=true]{background:#14130f;color:#f1ebdc;padding-inline:1.4rem}
+.file{margin:3rem 0 6rem;background:#fffcf3;padding:clamp(1.4rem,5vw,4rem);box-shadow:0 2px 0 #0002,0 40px 80px #00000026;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.file[hidden]{display:none}
+.file h2{font:600 2.4rem/1.05 Bodoni;margin-bottom:1rem}
+label{display:block;text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;margin:1.4rem 0 .4rem}
+input[type=date]{width:100%;background:none;border:0;border-bottom:2px solid;font:500 1.8rem Bodoni;padding:.3rem 0}
+.stamp{justify-self:center;align-self:center;border:8px double #c21807;color:#c21807;border-radius:1rem;padding:1.4rem 2.4rem;text-align:center;rotate:-8deg;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.stamp b{display:block;font:700 clamp(5rem,12vw,9rem)/1 Bodoni;letter-spacing:0}
+.stamp.hit{animation:hit .45s cubic-bezier(.6,0,.9,.4)}
+@keyframes hit{0%{scale:3;opacity:0;rotate:10deg}80%{scale:.94;opacity:1}}
+ol{margin:1.4rem 0 1.6rem 1.2rem}ol li{padding:.35rem 0}
+.file .btn{background:#c21807;border-color:#c21807;color:#fff}
+.note{font-size:.82rem;opacity:.7;margin-top:1rem;grid-column:1/-1}
+.office{display:grid;grid-template-columns:1.2fr 1fr;background:#14130f;color:#f1ebdc}.office img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+.office div{padding:clamp(2rem,6vw,5rem)}.office h2{font:italic 500 clamp(2.2rem,4vw,3.6rem)/1.05 Bodoni;margin-bottom:1.5rem}
+@media(max-width:820px){.file,.office{grid-template-columns:1fr}.cases button span{display:none}}
+</style>
+<header class="wrap"><b>Studio Rinaldi</b><a class="btn" href="#" data-book="primo colloquio">Parla con un avvocato</a></header>
+<main class="wrap">
+<h1>Ti è arrivata una busta.<br><i>Il tempo conta.</i></h1>
+<div class="cases" id="cases"></div>
+<section class="file" id="file" hidden aria-live="polite"></section>
+</main>
+<section class="office"><img src="assets/i/legale-ufficio.webp" alt="Lo studio"><div><h2>Ti diciamo anche quando non conviene fare causa.</h2><p>Primo colloquio di 30 minuti. Preventivo scritto prima di cominciare. Ogni passaggio spiegato in parole normali.</p><p style="margin-top:2rem"><a class="btn" href="#" data-book="colloquio in studio">Fissa il colloquio</a></p></div></section>
+<script src="assets/base.js"></script>
+<script>
+const C=[['Mi hanno licenziato','lavoro',60,'Termine per contestare il licenziamento per iscritto',['Non firmare niente senza averlo fatto leggere.','Conserva lettera, busta paga e messaggi.','La contestazione va inviata in modo tracciabile; poi c’è un secondo termine per andare dal giudice.']],
+['È arrivato un decreto ingiuntivo','debiti',40,'Termine ordinario per opporsi dalla notifica',['Segna il giorno in cui l’hai ricevuto.','Raccogli fatture, contratti e ricevute di pagamento.','Se non fai opposizione il decreto può diventare definitivo.']],
+['Ho preso una multa ingiusta','strada',30,'Termine per il ricorso al Giudice di pace',['In alternativa puoi ricorrere al Prefetto, con un termine diverso.','Se paghi, di regola non puoi più fare ricorso.','Fotografa segnaletica e luogo.']],
+['Voglio separarmi','famiglia',0,'',['Non c’è una scadenza: si può fare con calma.','Prepara redditi, mutuo e spese dei figli.','Se siete d’accordo la strada è più breve e costa meno.']]];
+$('#cases').innerHTML=C.map(([t,a],i)=>`<button aria-pressed="false" data-i="${i}">${t}<span>${a}</span></button>`).join('');
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$$('#cases button').forEach(b=>b.onclick=()=>{$$('#cases button').forEach(o=>o.setAttribute('aria-pressed',o===b));open_(C[b.dataset.i])});
+function open_([t,a,days,label,steps]){const f=$('#file');f.hidden=false;const start=new Date(Date.now()-5*864e5);
+ f.innerHTML=`<div><h2>${t}.</h2><p><b>${label||'Cosa fare adesso'}</b></p><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>${days?`<label for="d">Quando l’hai ricevuta?</label><input type="date" id="d" value="${iso(start)}" max="${iso(new Date())}">`:''}<p style="margin-top:1.8rem"><a class="btn" href="#" data-book="colloquio: ${a}">Portami la busta</a></p></div><div class="stamp" id="st"></div><p class="note">Calcolo indicativo: sospensioni, festivi e casi particolari cambiano i termini. Fa fede solo il parere dell’avvocato.</p>`;
+ const stamp=()=>{const s=$('#st');if(!days)s.innerHTML='Nessuna<br>scadenza<b>∞</b>parliamone';else{const got=new Date($('#d').value+'T12:00'),left=Math.ceil((+got+days*864e5-Date.now())/864e5);s.innerHTML=isNaN(left)?'Scegli<br>la data':left>0?`Ti restano<b>${left}</b>${left===1?'giorno':'giorni'}`:'Termine<br>forse scaduto<b>!</b>chiamaci'}s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit')};
+ stamp();if(days)$('#d').oninput=stamp;f.scrollIntoView({block:'start',behavior:'smooth'})}
+</script></html>

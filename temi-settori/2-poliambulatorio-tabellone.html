@@ -1,0 +1,55 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meridiana · Prossime visite libere</title><link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#0c0d0e;color:#f3efe4;font-family:Space}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 0;border-bottom:1px solid #ffffff1f}
+.clock{font:700 1.4rem Space;color:#ffb81c;font-variant-numeric:tabular-nums}
+h1{font:700 clamp(2.8rem,8.5vw,7.6rem)/.9 Space;letter-spacing:-.055em;text-transform:uppercase;padding:3.5rem 0 1.5rem}
+h1 em{font-style:normal;color:#ffb81c}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.filters button{border:1px solid #ffffff40;padding:.7rem 1.1rem;border-radius:.3rem;line-height:1;text-transform:uppercase;font-size:.8rem;letter-spacing:.08em}
+.filters [aria-pressed=true]{background:#ffb81c;border-color:#ffb81c;color:#111;font-weight:700}
+.board{background:#151719;border-radius:1rem;padding:1rem;box-shadow:inset 0 0 0 1px #ffffff14,0 40px 80px #000a}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,10fr) minmax(0,13fr) 8.5rem;gap:1.2rem;align-items:center;padding:.65rem .4rem;border-bottom:1px solid #ffffff12}
+.row:last-child{border:0}
+.flap{display:flex;gap:2px;overflow:hidden}
+.flap i{font-style:normal;flex:0 1 1.35rem;min-width:0;height:2.1rem;display:grid;place-items:center;background:linear-gradient(#25282c 49%,#000 49% 51%,#1d2023 51%);border-radius:3px;font:700 1.15rem Space;text-transform:uppercase}
+.flap.t i{color:#ffb81c}
+.flap i.spin{animation:flip .09s linear}
+@keyframes flip{50%{transform:scaleY(.2)}}
+.row button{border:1px solid #6ee7a0;color:#6ee7a0;border-radius:.3rem;padding:.7rem 0;line-height:1;font-weight:700;text-transform:uppercase;font-size:.78rem}
+.row button:hover{background:#6ee7a0;color:#06210f}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ffffff1f;margin:6rem 0}
+.docs figure{background:#0c0d0e;padding-bottom:1rem}.docs img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .4s}
+.docs figure:hover img{filter:none}.docs figcaption{padding:.8rem .8rem 0;font-weight:700}.docs small{display:block;color:#ffb81c;font-weight:400}
+.big{background:#ffb81c;color:#111;padding:5rem 0 6rem}.big h2{font:700 clamp(2.4rem,6vw,5rem)/.95 Space;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:2rem}
+@media(max-width:820px){.row{grid-template-columns:1fr auto;gap:.4rem .8rem}.row .flap:nth-of-type(2),.row .flap:nth-of-type(3){grid-column:1/-1}.row .flap:first-of-type{grid-column:1}.row button{grid-column:2;grid-row:1;padding:.6rem .8rem}.flap i{height:1.7rem;font-size:.85rem}.docs{grid-template-columns:1fr 1fr}}
+</style>
+<header class="wrap"><b>MERIDIANA · POLIAMBULATORIO</b><span class="clock" id="clock"></span></header>
+<main class="wrap">
+<h1>La tua visita<br><em>parte oggi.</em></h1>
+<div class="filters" id="filters" role="group" aria-label="Specialità"></div>
+<div class="board" id="board"></div>
+<section class="docs">
+<figure><img src="assets/i/medico-1.webp" alt="Cardiologo"><figcaption>Dott. Ferri<small>Cardiologia</small></figcaption></figure>
+<figure><img src="assets/i/medico-2.webp" alt="Dermatologa"><figcaption>Dott.ssa Leone<small>Dermatologia</small></figcaption></figure>
+<figure><img src="assets/i/medico-3.webp" alt="Ginecologa"><figcaption>Dott.ssa Riva<small>Ginecologia</small></figcaption></figure>
+<figure><img src="assets/i/medico-4.webp" alt="Ortopedico"><figcaption>Dott. Sala<small>Ortopedia</small></figcaption></figure>
+</section>
+</main>
+<section class="big"><div class="wrap"><h2>Non trovi l’orario?<br>Ti chiamiamo noi.</h2><a class="btn" href="#" data-book="richiamata dalla segreteria">Richiamatemi</a></div></section>
+<script src="assets/base.js"></script>
+<script>
+const data=[['14:20','Cardiologia','Dott. Ferri','cuore'],['14:45','Dermatologia','Dott.ssa Leone','pelle'],['15:10','Ortopedia','Dott. Sala','ossa'],['15:30','Ginecologia','Dott.ssa Riva','donna'],['16:00','Ecografia','Dott. Ferri','esami'],['16:40','Controllo nei','Dott.ssa Leone','pelle'],['17:15','Fisioterapia','Dott. Neri','ossa'],['18:00','Elettrocardio','Dott. Ferri','cuore'],['18:30','Analisi sangue','Lab. interno','esami']];
+const cats=['tutte','cuore','pelle','ossa','donna','esami'],ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const flap=(txt,len,cls='')=>`<div class="flap ${cls}" aria-hidden="true">${[...txt.padEnd(len).slice(0,len)].map(c=>`<i data-c="${c}">${still?c:''}</i>`).join('')}</div>`;
+function draw(cat){
+ $('#filters').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}">${c}</button>`).join('');
+ $$('#filters button').forEach(b=>b.onclick=()=>draw(b.textContent));
+ $('#board').innerHTML=data.filter(r=>cat==='tutte'||r[3]===cat).map(([h,s,d])=>`<div class="row"><span class="sr">${h}, ${s}, ${d}</span>${flap(h,5,'t')}${flap(s,14)}${flap(d,17)}<button data-book="${s} alle ${h} con ${d}">Prendo</button></div>`).join('');
+ if(still)return;
+ $$('.flap i').forEach((el,n)=>{let left=4+Math.floor(n/5)%22+Math.random()*5|0;const step=()=>{if(left-->0){el.textContent=el.dataset.c.trim()?ABC[Math.random()*36|0]:'';el.classList.remove('spin');void el.offsetWidth;el.classList.add('spin');setTimeout(step,55)}else el.textContent=el.dataset.c};setTimeout(step,n%50*8)})}
+draw('tutte');
+const tick=()=>$('#clock').textContent=new Date().toLocaleTimeString('it-IT');tick();setInterval(tick,1000);
+</script></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soglia · Quanto vuoi spendere al mese?</title><link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#ece9e0;color:#0d2a20;font-family:Hanken}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0}header b{font:900 1.6rem Hanken;letter-spacing:-.04em}
+.door{position:relative;height:calc(100svh - 5.5rem);min-height:34rem;margin:0 1rem;overflow:hidden;border-radius:1.5rem;background:#0d2a20}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,scale 1.4s}
+.door img.out{opacity:0;scale:1.12}
+.leaf{position:absolute;top:0;bottom:0;width:50.2%;background:#0d2a20;z-index:2;transition:transform 1.5s cubic-bezier(.7,0,.2,1) .4s;display:flex;align-items:center;color:#ece9e0;font:900 clamp(3rem,10vw,9rem)/1 Hanken;letter-spacing:-.06em}
+.leaf.l{left:0;justify-content:flex-end}.leaf.r{right:0}
+.open .leaf.l{transform:translateX(-101%)}.open .leaf.r{transform:translateX(101%)}
+.ask{position:absolute;z-index:3;left:1.2rem;right:1.2rem;bottom:1.2rem;background:#ece9e0;border-radius:1.2rem;padding:1.4rem 1.6rem;display:grid;grid-template-columns:auto 1fr auto;gap:1rem 2.5rem;align-items:center}
+h1{font:500 1.1rem Hanken}
+.num{font:900 clamp(3.2rem,8vw,6.6rem)/.9 Hanken;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{font-size:.28em;letter-spacing:0}
+input[type=range]{width:100%;appearance:none;height:14px;border-radius:99px;background:linear-gradient(90deg,#ff5a1f var(--p),#0d2a2022 var(--p))}
+input::-webkit-slider-thumb{appearance:none;width:42px;height:42px;border-radius:50%;background:#0d2a20;border:6px solid #ff5a1f;cursor:grab}
+.res b{display:block;font-size:1.3rem;line-height:1.2}.res .btn{margin-top:.6rem;background:#ff5a1f;border-color:#ff5a1f;color:#fff}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;padding:5rem 0}
+h2{font:900 clamp(2.4rem,6vw,5rem)/.95 Hanken;letter-spacing:-.05em;padding-top:5rem}
+.card{background:#fff;border-radius:1.2rem;overflow:hidden;transition:.45s}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}.card div{padding:1rem}.card b{font-size:1.25rem;display:block}
+.card .m{display:inline-block;margin-top:.6rem;padding:.45rem .8rem;border-radius:99px;background:#0d2a20;color:#fff;font-weight:700;line-height:1}
+.card.no{filter:grayscale(1);opacity:.35;scale:.95}
+.cta{background:#ff5a1f;color:#fff;padding:5rem 0 6rem}.cta h2{padding:0 0 2rem}
+@media(max-width:860px){.ask{grid-template-columns:1fr;gap:.6rem;padding:1rem}.list{grid-template-columns:1fr}}
+</style>
+<header class="wrap"><b>SOGLIA</b><a class="btn" href="#" data-book="valutazione della tua casa">Valuta la tua casa</a></header>
+<div class="door" id="door">
+<img id="photo" src="assets/i/soggiorno-blu.webp" alt="La casa più grande compatibile con la tua rata">
+<span class="leaf l" aria-hidden="true">Apri</span><span class="leaf r" aria-hidden="true">&nbsp;casa.</span>
+<div class="ask"><div><h1>Quanto vuoi spendere al mese?</h1><div class="num" id="num"></div></div>
+<input type="range" id="rata" min="350" max="3200" step="10" value="820" aria-label="Rata mensile del mutuo">
+<div class="res" aria-live="polite"><b id="best"></b><span id="count"></span><br><a class="btn" href="#" id="visit">Vai a vederla</a></div></div>
+</div>
+<main class="wrap"><h2>Si accendono quelle<br>che puoi permetterti.</h2><div class="list" id="list"></div><p style="font-size:.85rem;opacity:.7;padding-bottom:3rem">Stima indicativa: mutuo a 25 anni, tasso 3,4%, anticipo del 20%. Non è un’offerta di credito.</p></main>
+<section class="cta"><div class="wrap"><h2>Vendi?<br>La porta la apriamo noi.</h2><a class="btn" href="#" data-book="valutazione gratuita">Quanto vale casa mia</a></div></section>
+<script src="assets/base.js"></script>
+<script>
+const H=[[98000,'Monolocale a Borgo Trento','34 m² · ristrutturato','open-space'],[165000,'Bilocale con travi','58 m² · centro','loft'],[229000,'Trilocale luminoso','84 m² · balcone','soggiorno-blu'],[310000,'Attico in palazzina nuova','105 m² · terrazza','palazzina'],[385000,'Casa bianca con giardino','140 m² · Valpolicella','casa-bianca'],[460000,'Villetta nel legno','170 m² · classe A','casa-legno'],[540000,'Casa sotto il pino','190 m² · giardino','casa-giardino'],[620000,'Villa con piscina','220 m² · collina','villa-moderna'],[760000,'Villa sul lago','260 m² · vista Garda','villa-lago']];
+const r=.034/12,n=300,rata=p=>Math.round(p*.8*r/(1-(1+r)**-n)/10)*10,eur=v=>v.toLocaleString('it-IT')+' €';
+$('#list').innerHTML=H.map(([p,t,d,i])=>`<article class="card"><img src="assets/i/${i}.webp" alt="${t}" loading="lazy"><div><b>${t}</b>${d} · ${eur(p)}<br><span class="m">${eur(rata(p))} al mese</span></div></article>`).join('');
+let cur='';const range=$('#rata');
+function draw(){const v=+range.value;range.style.setProperty('--p',(v-350)/2850*100+'%');$('#num').innerHTML=`${v.toLocaleString('it-IT')} €<small> /mese</small>`;
+ const ok=H.filter(h=>rata(h[0])<=v),best=ok.at(-1);$$('.card').forEach((c,i)=>c.classList.toggle('no',rata(H[i][0])>v));
+ $('#best').textContent=best?best[1]:'Con questa cifra parliamone';$('#count').textContent=best?`${eur(best[0])} · ${ok.length} ${ok.length>1?'case':'casa'} alla tua portata`:'Nessuna casa in elenco: cercala con noi';
+ $('#visit').dataset.book=best?'visita a '+best[1]:'un incontro';const img=best?best[3]:'open-space';
+ if(img!==cur){cur=img;const el=$('#photo');el.classList.add('out');const pre=new Image();pre.onload=()=>{el.src=pre.src;el.classList.remove('out')};pre.src=`assets/i/${img}.webp`}}
+range.oninput=draw;draw();setTimeout(()=>$('#door').classList.add('open'),300);
+</script></html>
